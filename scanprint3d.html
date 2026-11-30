@@ -136,7 +136,7 @@
             <td><strong>OBJECT</strong></td>
             <td><strong>8 &ndash; 45 cm</strong> (3 &ndash; 18 in)<br><em>Mugs, statues, tools, cinder blocks, sneakers, everyday objects</em></td>
             <td>ARKit + LiDAR + HD Photogrammetry inside a 3D crop box</td>
-            <td>Supports <code>ORBIT</code> (walk around), <code>SPIN</code> (lazy Susan), and <code>+ FLIP</code> to stitch undersides. Use <strong>MINI</strong> for slender items under ~8&nbsp;cm.</td>
+            <td>Supports <code>ORBIT</code> (walk around), <code>SPIN</code> (lazy Susan), auto <strong>AE&nbsp;&#128274;</strong> exposure lock after Shot&nbsp;1, live glare alerts, and <code>+ FLIP</code> to stitch undersides. Scan on a plain matte tabletop (<strong>no printed paper mat needed</strong> for textured objects &gt;10&nbsp;cm). Use <strong>MINI</strong> for slender items under ~8&nbsp;cm.</td>
           </tr>
           <tr>
             <td><strong>10FT &bull; HD PHOTO</strong></td>
@@ -159,9 +159,9 @@
       <li><strong>Use bright, even, diffused light:</strong> Indirect daylight, soft room lighting, or two balanced lamps capture crisp surface detail without harsh shadows.</li>
       <li><strong>Avoid single-point spotlights or shifting shadows:</strong> Your own shadow crossing the object as you walk around interferes with feature matching.</li>
       <li><strong>Contrast your object against the table:</strong> Avoid scanning glossy or similarly colored items on bare polished wood. Place small items on a <strong>matte, contrasting cloth, felt pad, or plain slate coaster</strong>.</li>
-      <li><strong>Use the Printable Matte Tracking &amp; Calibration Mat:</strong> <a href="./scanprint3d-tracking-mat.pdf">Download the 100%-scale US Letter Tracking Mat PDF</a> (also built right into <code>MINI</code> mode via the <strong>MAT</strong> button). Its non-repeating matte pattern locks tracking on glossy/black minis and gives exact <code>50&nbsp;mm</code> / <code>100&nbsp;mm</code> calibration rings.</li>
+      <li><strong>Use the Printable Matte Neutral-Gray Tracking Mat ONLY for &lt;10&nbsp;cm <code>MINI</code> scans:</strong> <a href="./scanprint3d-tracking-mat.pdf">Download the glare-safe 100%-scale US Letter Tracking Mat PDF</a> (also built right into <code>MINI</code> mode via the <strong>MAT</strong> button). Print on <strong>matte uncoated paper</strong> (never glossy stock or bright copy paper glare); its neutral mid-gray disk locks tracking on small/smooth &lt;10&nbsp;cm items and gives exact <code>50&nbsp;mm</code> / <code>100&nbsp;mm</code> calibration rings. <strong>Skip the paper mat for larger textured <code>OBJECT</code> scans (&gt;10&nbsp;cm).</strong></li>
       <li><strong>Elevate tiny flat-bottom objects slightly:</strong> Setting a tiny piece on a narrow matte riser (such as a dull bottle cap smaller than the base) keeps the table out of the silhouette so <code>BASE CUT</code> leaves a crisp footprint.</li>
-      <li><strong><code>MINI</code> Lens, AE Lock &amp; +FLIP:</strong> Choose <code>0.5&times; 2CM</code> (ultra-wide) or <code>1&times; WIDE</code> (10&ndash;15&nbsp;cm distance to prevent phone shadows), watch the live glare/texture HUD meter, let <strong>AE&nbsp;&#128274;</strong> lock lighting after Shot&nbsp;1, and tap <strong>+ FLIP</strong> to capture the underside. Turn Torch <strong>OFF</strong> on shiny surfaces.</li>
+      <li><strong>Lens, <code>AE&nbsp;&#128274;</code> Lock, Glare Meter &amp; +FLIP (<code>MINI</code> &amp; <code>OBJECT</code>):</strong> In <code>MINI</code>, choose <code>0.5&times; 2CM</code> or <code>1&times; WIDE</code> (10&ndash;15&nbsp;cm distance to prevent phone shadows). Both <code>MINI</code> and <code>OBJECT</code> watch live <strong>HIGH GLARE / LOW TEXTURE</strong> warnings, lock <strong>AE&nbsp;&#128274;</strong> automatically after Shot&nbsp;1, and support <strong>+ FLIP</strong>. Turn Torch <strong>OFF</strong> on shiny surfaces or bright paper.</li>
     </ul>
 
     <h2 id="materials">3. Difficult Materials &amp; Practical Workarounds</h2>
@@ -267,7 +267,7 @@
           <tr>
             <td><strong>Scan shows <code>PARTIAL / LOW-DETAIL CAPTURE</code> (half object)</strong></td>
             <td>Glossy black/white print or smooth flat sides lost tracking mid-spin</td>
-            <td>Turn <strong>MINI Torch OFF</strong>, use soft even light on a <strong>mid-tone matte mat</strong>, capture both height rings slowly, or lightly dust with dry shampoo.</td>
+            <td>Remove shiny copy paper (skip printed mat for <code>OBJECT</code> scans &gt;10&nbsp;cm), use soft diffused light on a <strong>matte mid-tone/dark surface</strong>, watch <strong>HIGH GLARE</strong>, and ensure <strong>AE&nbsp;&#128274;</strong> locks consistently across heights.</td>
           </tr>
           <tr>
             <td><strong>Processing took too long</strong></td>
