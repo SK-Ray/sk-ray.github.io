@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Run a Home Assistant or Grafana Wallboard on Fire TV &amp; Vega OS — S.K. Studios</title>
+  <meta name="description" content="Display Home Assistant, Grafana, or local LAN status dashboards fullscreen on Fire TV and Amazon Vega OS with auto-refresh, cycling, and 50% OLED Dimmer using KioskView.">
+  <link rel="canonical" href="https://skstudiosllc.com/guides/home-assistant-wallboard-fire-tv/">
+  <meta property="og:title" content="How to Run a Home Assistant or Grafana Wallboard on Fire TV &amp; Vega OS">
+  <meta property="og:description" content="Turn a Fire TV or Vega OS stick into a clean, chromeless smart-home or Grafana wallboard with KioskView.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/guides/home-assistant-wallboard-fire-tv/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/tv/kioskview-s2.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I run a Home Assistant or Grafana dashboard on Amazon Vega OS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KioskView uses Vega OS's native WebView and Fire OS WebView to render local LAN dashboards like http://homeassistant.local:8123 or Grafana ?kiosk URLs fullscreen without sideloading APKs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does KioskView require a cloud account or proxy server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. KioskView has zero custom backend—your TV loads your local LAN or HTTPS dashboard URLs directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does KioskView protect OLED wallboards from burn-in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "KioskView includes optional 50% OLED Dimmer, gentle pixel-shift, and dashboard rotation/auto-refresh options."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../games/">Games</a>
+        <a href="../" class="is-active">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="guide-article">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a> &rsaquo; <a href="../">Guides</a> &rsaquo; <span>Home Assistant &amp; Grafana Wallboard</span>
+        </nav>
+
+        <div class="guide-meta">
+          <span class="badge badge--review">KioskView &bull; Coming Soon</span>
+          <span>Updated Dec 2026 &bull; 4 min read</span>
+        </div>
+
+        <h1 style="margin:0 0 12px;font-size:clamp(1.8rem,3.4vw,2.55rem);line-height:1.15;">How to Run a Home Assistant or Grafana Wallboard on Fire TV &amp; Vega OS</h1>
+        <p style="font-size:1.08rem;color:var(--muted);">
+          Standard TV web browsers sleep after a few minutes, show cluttered URL bars, and force you to re-type long local URLs with a TV remote. On newer <strong>Vega OS</strong> Fire TV sticks, sideloading legacy Android kiosk browsers isn&rsquo;t even an option. Here is how to run a clean, chromeless smart-home or monitoring wallboard natively.
+        </p>
+
+        <img class="guide-hero-img" src="../../assets/img/tv/kioskview-s2.webp" alt="KioskView fullscreen radar and telemetry wallboard on Fire TV" data-lightbox="../../assets/img/tv/kioskview-s2.webp" data-caption="KioskView: Chromeless fullscreen wallboard on Fire TV &amp; Vega OS">
+
+        <h2>What Makes a Good TV Wallboard Setup</h2>
+        <ul>
+          <li><strong>Chromeless 100% Fullscreen:</strong> No browser tabs, bookmarks bar, or cursor clutter blocking your gauges or floorplans.</li>
+          <li><strong>Direct Local LAN Support:</strong> Load <code>http://homeassistant.local:8123</code>, <code>http://192.168.x.x:3000/?kiosk</code> (Grafana), Uptime Kuma, or weather radar directly from your TV without a middleman cloud server.</li>
+          <li><strong>Auto-Refresh &amp; Multi-Board Cycling:</strong> Keep live metrics fresh or rotate between cameras, energy, and calendar screens automatically.</li>
+        </ul>
+
+        <h2>Step-by-Step Setup with KioskView</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-card__num">Step 1</span>
+            <h3>Prepare Your Kiosk Dashboard URL</h3>
+            <p>In <strong>Home Assistant</strong>, create a dedicated wallboard view (use a dark theme and hide the sidebar via a kiosk user or browser_mod). In <strong>Grafana</strong>, append <code>?kiosk</code> to your dashboard URL for instant chromeless mode.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 2</span>
+            <h3>Add Your URL Without Typing on a TV Remote</h3>
+            <p>Install <strong>KioskView: Web Dashboard &amp; Wallboard</strong> on your Fire TV or Vega OS stick (plus Fire Tablets) once live. Add your dashboard URL quickly using the built-in phone QR entry helper or on-screen presets, then save it to your grid.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 3</span>
+            <h3>Launch Fullscreen &amp; Configure Refresh / Dimming</h3>
+            <p>Select your dashboard card for 2-click fullscreen launch. Optionally enable scheduled refresh intervals, multi-dashboard rotation, and <strong>50% OLED Dimmer</strong> for always-on hallway or office screens.</p>
+          </div>
+        </div>
+
+        <img class="guide-hero-img" src="../../assets/img/tv/kioskview-s1.webp" alt="KioskView saved dashboards grid" data-lightbox="../../assets/img/tv/kioskview-s1.webp" data-caption="KioskView: Switch between Home Assistant, Grafana, and status wallboards">
+
+        <h2>OLED &amp; Display Care for Always-On Dashboards</h2>
+        <p>
+          Always-on wallboards are the #1 cause of static image retention on OLED TVs. Use dark dashboard themes, enable KioskView&rsquo;s <strong>50% OLED Dimmer</strong> and <strong>Pixel-Shift</strong>, and keep your TV&rsquo;s built-in Pixel Refresh active. See our <a href="../../tv-utilities-terms.html" style="color:var(--sky);">Display Care &amp; Privacy Guide</a> for best practices.
+        </p>
+
+        <div class="guide-cta-box">
+          <div>
+            <h3>KioskView: Native Fire TV &amp; Vega OS Wallboards</h3>
+            <p>Zero custom backend &bull; Local LAN HTTP &amp; HTTPS &bull; Free to try with one-time Pro unlock.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn--primary" href="../../tv/">Explore on TV Utilities</a>
+            <a class="btn btn--ghost" href="../../press/">Press &amp; Release Info</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Can KioskView load local <code>192.168.x.x</code> or <code>.local</code> dashboards?</h3>
+          <p>Yes. KioskView renders your chosen local LAN HTTP or HTTPS dashboard URLs directly inside the native WebView on both Vega OS and Fire OS.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does KioskView route my dashboard traffic through external servers?</h3>
+          <p>No. KioskView operates with zero custom backend—your streaming device talks directly to the URLs you configure.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../">All Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

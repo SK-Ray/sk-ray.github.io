@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Calibrate &amp; Test a New 4K or OLED TV Using Only a Fire TV Stick — S.K. Studios</title>
+  <meta name="description" content="Set accurate black levels (PLUGE), white clipping, 1:1 overscan, and check OLED uniformity or dead pixels on a new 4K TV using TrueScreen on Fire TV and Vega OS.">
+  <link rel="canonical" href="https://skstudiosllc.com/guides/calibrate-4k-oled-tv-fire-tv/">
+  <meta property="og:title" content="How to Calibrate &amp; Test a New 4K or OLED TV Using Only a Fire TV Stick">
+  <meta property="og:description" content="Step-by-step living-room 4K &amp; OLED TV calibration and panel test guide with TrueScreen.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/guides/calibrate-4k-oled-tv-fire-tv/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/tv/truescreen-s1.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why shouldn't I use YouTube videos to calibrate a new 4K or OLED TV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YouTube video compression adds macro-blocking, banding, and color shifts that corrupt near-black uniformity and PLUGE bars. An offline pattern generator like TrueScreen renders pixel-exact patterns directly on your TV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I check first on a brand-new OLED or 4K TV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start by disabling picture overscan using a 1:1 geometry grid, set Black Level / Brightness with a PLUGE bar pattern, set Contrast using white clipping bars, and inspect solid RGB/gray slides for dead pixels or severe banding while inside your return window."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is TrueScreen safe to run on an OLED TV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes—TrueScreen includes an automatic 10-minute idle guard so static calibration patterns don't stay bright on screen unattended."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../games/">Games</a>
+        <a href="../" class="is-active">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="guide-article">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a> &rsaquo; <a href="../">Guides</a> &rsaquo; <span>Calibrate &amp; Test a 4K or OLED TV</span>
+        </nav>
+
+        <div class="guide-meta">
+          <span class="badge badge--live">TrueScreen &bull; Live Now</span>
+          <span>Updated Dec 2026 &bull; 5 min read</span>
+        </div>
+
+        <h1 style="margin:0 0 12px;font-size:clamp(1.8rem,3.4vw,2.55rem);line-height:1.15;">How to Calibrate &amp; Test a New 4K or OLED TV Using Only a Fire TV Stick</h1>
+        <p style="font-size:1.08rem;color:var(--muted);">
+          Unboxed a new 4K or OLED TV? Out-of-the-box &ldquo;Vivid&rdquo; picture modes often crush shadow detail, clip bright highlights, and crop the edges of movies via overscan. Even worse, testing with compressed YouTube videos adds banding that isn&rsquo;t your panel&rsquo;s fault. Here is a quick 5-minute living-room check using 100% offline reference patterns on Fire TV &amp; Vega OS.
+        </p>
+
+        <img class="guide-hero-img" src="../../assets/img/tv/truescreen-s1.webp" alt="TrueScreen 4K and OLED calibration pattern gallery" data-lightbox="../../assets/img/tv/truescreen-s1.webp" data-caption="TrueScreen: 100% offline 4K/1080p calibration pattern gallery on Fire TV &amp; Vega OS">
+
+        <h2>4 Essential Checks Inside Your Return Window</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-card__num">Check 1 (Free)</span>
+            <h3>Verify 1:1 Pixel Mapping (Disable Overscan)</h3>
+            <p>Switch your TV picture mode to <em>Movie / Cinema / Filmmaker</em>, then open TrueScreen&rsquo;s <strong>Overscan &amp; Geometry</strong> grid. If the outer edge arrows are cut off, set your TV&rsquo;s aspect/screen-fit option to <em>Just Scan / 1:1 / Screen Fit</em> so you aren&rsquo;t losing picture resolution.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Check 2 (Free)</span>
+            <h3>Set Black Level with PLUGE Bars</h3>
+            <p>Dim the room lights and open <strong>Brightness (PLUGE)</strong>. Adjust your TV&rsquo;s <em>Black Level / Brightness</em> setting until the blacker-than-black bar blends seamlessly into the background while the subtle above-black reference bar remains barely visible—preventing washed-out blacks or crushed dark scenes.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Check 3 (Free)</span>
+            <h3>Check Highlight Detail (Contrast Clipping) &amp; Sharpness</h3>
+            <p>Open <strong>Contrast (White Clipping)</strong> and lower <em>Contrast</em> slightly if bright flashing bars blend into pure white. On <strong>4K Sharpness &amp; Chroma</strong>, drop TV <em>Sharpness</em> until white/black edges show zero artificial glowing halos.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Check 4 (Pro Suite)</span>
+            <h3>Inspect Dead Pixels &amp; OLED 5% / 10% / 20% Uniformity</h3>
+            <p>Use solid RGB/White/Black slides to spot stuck pixels, and inspect 5% / 10% / 20% near-black gray screens (plus gradient ramps and lip-sync flash tests) to verify panel uniformity while you&rsquo;re still inside your retailer return window.</p>
+          </div>
+        </div>
+
+        <img class="guide-hero-img" src="../../assets/img/tv/truescreen-s2.webp" alt="TrueScreen fullscreen PLUGE black level calibration pattern" data-lightbox="../../assets/img/tv/truescreen-s2.webp" data-caption="TrueScreen: Fullscreen PLUGE black-level calibration with on-screen tuning tips">
+
+        <h2>Built-In OLED Idle Protection</h2>
+        <p>
+          Static bright test patterns should never be left unattended on an OLED display. <strong>TrueScreen</strong> includes an automatic <strong>10-minute idle guard</strong> so patterns won&rsquo;t sit indefinitely if you walk away. (TrueScreen provides visual reference patterns for home tuning, not a hardware colorimeter.)
+        </p>
+
+        <div class="guide-cta-box">
+          <div>
+            <h3>Try TrueScreen Free on Fire TV &amp; Vega OS</h3>
+            <p>Includes 5 core patterns free (PLUGE, Contrast, Overscan, Sharpness, Pixel Check) &bull; $2.49 one-time unlocks all 20+ patterns.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn--primary" href="../../go/truescreen/">Get on Amazon Appstore</a>
+            <button type="button" class="btn btn--ghost" data-qr-url="https://skstudiosllc.com/go/truescreen/" data-store-href="../../go/truescreen/" data-qr-title="TrueScreen: TV Calibration & Test">Scan QR for TV</button>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Why not calibrate using YouTube test videos?</h3>
+          <p>Streaming compression introduces macro-blocking and false banding in dark grays. TrueScreen generates crisp, pixel-accurate patterns 100% offline directly on your Fire TV or Vega OS stick.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does TrueScreen work on both Fire TV and newer Vega OS sticks?</h3>
+          <p>Yes—TrueScreen is available natively on both Fire OS and Amazon Vega OS directly from the Amazon Appstore.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../">All Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

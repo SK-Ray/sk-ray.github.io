@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Play Local NAS &amp; PC Videos on Fire TV Vega OS (No Sideloading) — S.K. Studios</title>
+  <meta name="description" content="Stream your own movies, music, and photos from a Windows PC, Synology/QNAP NAS, or Jellyfin/Plex DLNA server on Fire TV Vega OS and Fire OS without APK sideloading.">
+  <link rel="canonical" href="https://skstudiosllc.com/guides/vega-os-nas-media-player/">
+  <meta property="og:title" content="How to Play Local NAS &amp; PC Videos on Fire TV Vega OS (No Sideloading)">
+  <meta property="og:description" content="Step-by-step guide to streaming local UPnP/DLNA media on Amazon Vega OS and Fire TV using HomeReel.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/guides/vega-os-nas-media-player/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/tv/homereel-s1.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can you play local NAS or PC videos on Fire TV Vega OS without sideloading APKs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Newer Vega OS Fire TV devices do not support Android APK sideloading, so you need a native Amazon Appstore media player like HomeReel that discovers UPnP/DLNA media servers over your local Wi-Fi network."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which media servers work with HomeReel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Any standard UPnP/DLNA server on your home LAN works, including Windows Media Streaming, Synology Media Server, QNAP DLNA, Plex DLNA, Jellyfin DLNA, and Universal Media Server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does HomeReel upload my library or require an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. HomeReel runs 100% on your local home network with zero cloud accounts, zero ads, and zero personal tracking."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../games/">Games</a>
+        <a href="../" class="is-active">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="guide-article">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a> &rsaquo; <a href="../">Guides</a> &rsaquo; <span>Vega OS NAS &amp; DLNA Media Player</span>
+        </nav>
+
+        <div class="guide-meta">
+          <span class="badge badge--live">HomeReel &bull; Live Now</span>
+          <span>Updated Dec 2026 &bull; 4 min read</span>
+        </div>
+
+        <h1 style="margin:0 0 12px;font-size:clamp(1.8rem,3.4vw,2.55rem);line-height:1.15;">How to Play Local NAS &amp; PC Videos on Fire TV Vega OS (No Sideloading Required)</h1>
+        <p style="font-size:1.08rem;color:var(--muted);">
+          Amazon&rsquo;s <strong>Vega OS</strong> on newer Fire TV sticks removed Android <code>.apk</code> sideloading—breaking old workarounds for watching personal videos, music, and photo slideshows stored at home. Here is how to stream your local <strong>UPnP / DLNA</strong> library natively on both Vega OS and Fire OS in under 5 minutes.
+        </p>
+
+        <img class="guide-hero-img" src="../../assets/img/tv/homereel-s1.webp" alt="HomeReel local UPnP DLNA media hub on Fire TV and Vega OS" data-lightbox="../../assets/img/tv/homereel-s1.webp" data-caption="HomeReel: Browse local DLNA servers, Favorites, and Playlists on Fire TV &amp; Vega OS">
+
+        <h2>Why UPnP / DLNA Works Cleanly on Vega OS</h2>
+        <p>
+          Instead of risking sketchy third-party installers or paying for cloud transcoding accounts, turning on standard <strong>UPnP / DLNA Media Streaming</strong> on your Windows PC or NAS lets a native Amazon Appstore player discover your folders automatically over your home Wi-Fi or Ethernet.
+        </p>
+
+        <div class="callout">
+          <strong>What You Need:</strong> A Fire TV Stick (Vega OS or Fire OS) or Fire Tablet on the same home Wi-Fi network as a Windows PC, Synology/QNAP NAS, or router/media server running UPnP/DLNA.
+        </div>
+
+        <h2>Step-by-Step Setup</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-card__num">Step 1</span>
+            <h3>Enable UPnP / DLNA on Your PC or NAS</h3>
+            <p>On <strong>Windows 11/10</strong>, open <em>Control Panel &rarr; Network and Sharing Center &rarr; Media streaming options</em> and click <strong>Turn on media streaming</strong>. On a <strong>Synology or QNAP NAS</strong>, install/enable the built-in <em>Media Server (DLNA)</em> package, or toggle DLNA inside Jellyfin/Plex.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 2</span>
+            <h3>Install HomeReel from the Amazon Appstore</h3>
+            <p>Search <strong>&ldquo;HomeReel: Home Media Player&rdquo;</strong> directly on your Fire TV or Vega OS stick (or scan the QR code below from your phone to deliver it straight to your TV). It is <strong>free to download and test</strong> on your own network before unlocking Pro.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 3</span>
+            <h3>Browse Servers, Favorites &amp; Local Playlists</h3>
+            <p>Open HomeReel and wait a moment on the <strong>Servers</strong> tab—your PC or NAS appears automatically (or use <strong>Add by IP</strong> if your router isolates multicast discovery). Built-in <strong>PC Setup</strong> instructions right inside the app walk through firewall ports if your server doesn&rsquo;t show up.</p>
+          </div>
+        </div>
+
+        <img class="guide-hero-img" src="../../assets/img/tv/homereel-s2.webp" alt="HomeReel built-in PC and NAS setup helper screen" data-lightbox="../../assets/img/tv/homereel-s2.webp" data-caption="HomeReel includes an on-screen PC &amp; NAS DLNA setup guide">
+
+        <h2>OLED &amp; Display Care</h2>
+        <p>
+          HomeReel uses a dark living-room interface designed for 10-foot viewing on OLED and LED televisions, with zero ad popups or bright static banners interrupting playback. See our <a href="../../tv-utilities-terms.html" style="color:var(--sky);">TV Utilities Display Care &amp; Privacy Guide</a> for full panel care tips.
+        </p>
+
+        <div class="guide-cta-box">
+          <div>
+            <h3>Try HomeReel Free on Your Fire TV or Vega OS Stick</h3>
+            <p>Test playback with your own local library before unlocking unlimited playlists ($4.99 one-time, zero ads, zero subscription).</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn--primary" href="../../go/homereel/">Get on Amazon Appstore</a>
+            <button type="button" class="btn btn--ghost" data-qr-url="https://skstudiosllc.com/go/homereel/" data-store-href="../../go/homereel/" data-qr-title="HomeReel: Home Media Player">Scan QR for TV</button>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Can I play local NAS or PC videos on Vega OS without sideloading APKs?</h3>
+          <p>Yes. HomeReel is built natively for Amazon Vega OS (<code>.vpkg</code>) and Fire OS (<code>.apk</code>) and installs directly from the official Amazon Appstore.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which media servers work with HomeReel?</h3>
+          <p>Any standard UPnP/DLNA server on your home network, including Windows Media Streaming, Synology Media Server, QNAP DLNA, Plex DLNA, and Jellyfin DLNA.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does HomeReel require an account or upload my media?</h3>
+          <p>No. Everything stays 100% inside your home LAN with zero cloud accounts, zero subscriptions, and zero tracking.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../">All Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
