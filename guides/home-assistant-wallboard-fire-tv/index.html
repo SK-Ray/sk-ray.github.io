@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Run a Home Assistant or Grafana Wallboard on Fire TV &amp; Vega OS — S.K. Studios</title>
-  <meta name="description" content="Display Home Assistant, Grafana, or local LAN status dashboards fullscreen on Fire TV and Amazon Vega OS with auto-refresh, cycling, and 50% OLED Dimmer using KioskView.">
+  <meta name="description" content="Display Home Assistant, Grafana, or local LAN status dashboards fullscreen on Fire TV and Amazon Vega OS with Phone QR URL entry, Interactive Setup Mode, virtual pointer, auto-refresh, and 50% OLED Dimmer using KioskView.">
   <link rel="canonical" href="https://skstudiosllc.com/guides/home-assistant-wallboard-fire-tv/">
   <meta property="og:title" content="How to Run a Home Assistant or Grafana Wallboard on Fire TV &amp; Vega OS">
-  <meta property="og:description" content="Turn a Fire TV or Vega OS stick into a clean, chromeless smart-home or Grafana wallboard with KioskView.">
+  <meta property="og:description" content="Turn a Fire TV or Vega OS stick into a clean, chromeless smart-home or Grafana wallboard with Phone QR setup, virtual pointer, and OLED Dimmer in KioskView.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://skstudiosllc.com/guides/home-assistant-wallboard-fire-tv/">
   <meta property="og:image" content="https://skstudiosllc.com/assets/img/tv/kioskview-s2.webp">
@@ -38,10 +38,18 @@
       },
       {
         "@type": "Question",
+        "name": "Can I log into Home Assistant or add URLs without typing on a TV remote?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KioskView includes Phone QR URL entry to send long URLs from your phone, Search-First Browse (DuckDuckGo and a Search/Go bar), plus an Interactive Setup Mode with a virtual D-pad pointer and Pin Current Page so signing in and pinning a dashboard stays fast with just your TV remote."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How does KioskView protect OLED wallboards from burn-in?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "KioskView includes optional 50% OLED Dimmer, gentle pixel-shift, and dashboard rotation/auto-refresh options."
+          "text": "KioskView includes auto-fading fullscreen controls, optional 50% OLED Dimmer, gentle pixel-shift, and dashboard rotation/auto-refresh options."
         }
       }
     ]
@@ -87,9 +95,9 @@
 
         <h2>What Makes a Good TV Wallboard Setup</h2>
         <ul>
-          <li><strong>Chromeless 100% Fullscreen:</strong> No browser tabs, bookmarks bar, or cursor clutter blocking your gauges or floorplans.</li>
-          <li><strong>Direct Local LAN Support:</strong> Load <code>http://homeassistant.local:8123</code>, <code>http://192.168.x.x:3000/?kiosk</code> (Grafana), Uptime Kuma, or weather radar directly from your TV without a middleman cloud server.</li>
-          <li><strong>Auto-Refresh &amp; Multi-Board Cycling:</strong> Keep live metrics fresh or rotate between cameras, energy, and calendar screens automatically.</li>
+          <li><strong>Chromeless 100% Fullscreen with Auto-Fading Controls:</strong> On-screen controls automatically fade to zero opacity (press-to-wake on remote), leaving zero browser tabs or cursor clutter over your gauges.</li>
+          <li><strong>Phone QR Setup, Virtual Pointer &amp; Search-First Browse:</strong> Scan a QR code from your phone to send dashboard URLs, use <strong>Search-First Browse</strong> (DuckDuckGo + Search/Go bar), or toggle <strong>Interactive Setup Mode</strong> with a virtual D-pad pointer to sign in and click <strong>Pin Current Page</strong>.</li>
+          <li><strong>Direct Local LAN Support &amp; Multi-Board Cycling:</strong> Load <code>http://homeassistant.local:8123</code>, <code>http://192.168.x.x:3000/?kiosk</code> (Grafana), Uptime Kuma, or weather radar directly from your TV with scheduled refresh and rotation.</li>
         </ul>
 
         <h2>Step-by-Step Setup with KioskView</h2>
@@ -101,13 +109,13 @@
           </div>
           <div class="step-card">
             <span class="step-card__num">Step 2</span>
-            <h3>Add Your URL Without Typing on a TV Remote</h3>
-            <p>Install <strong>KioskView: Web Dashboard &amp; Wallboard</strong> on your Fire TV or Vega OS stick (plus Fire Tablets) once live. Add your dashboard URL quickly using the built-in phone QR entry helper or on-screen presets, then save it to your grid.</p>
+            <h3>Add via Phone QR, Search, or Virtual Pointer</h3>
+            <p>Install <strong>KioskView: Web Dashboard &amp; Wallboard</strong> on your Fire TV or Vega OS stick (plus Fire Tablets) once live. Send URLs via <strong>Phone QR entry</strong>, browse via <strong>Search-First Browse</strong>, or sign in with <strong>Interactive Setup Mode</strong>&rsquo;s virtual D-pad pointer and hit <strong>Pin Current Page</strong>.</p>
           </div>
           <div class="step-card">
             <span class="step-card__num">Step 3</span>
-            <h3>Launch Fullscreen &amp; Configure Refresh / Dimming</h3>
-            <p>Select your dashboard card for 2-click fullscreen launch. Optionally enable scheduled refresh intervals, multi-dashboard rotation, and <strong>50% OLED Dimmer</strong> for always-on hallway or office screens.</p>
+            <h3>Go Chromeless &amp; Configure Refresh / Dimming</h3>
+            <p>Select your pinned dashboard card for instant fullscreen display with <strong>auto-fading controls</strong> (press OK/menu to wake). Optionally enable scheduled refresh intervals, multi-dashboard rotation, and <strong>50% OLED Dimmer</strong> for always-on screens.</p>
           </div>
         </div>
 
