@@ -45,6 +45,15 @@
   }
 
   /* Shared modal helpers */
+  function closeAllModals() {
+    document.querySelectorAll('.sk-modal').forEach(function (m) {
+      m.hidden = true;
+      var vf = m.querySelector('.sk-video-frame');
+      if (vf) vf.innerHTML = '';
+    });
+    document.body.classList.remove('modal-open');
+  }
+
   function createModal(id, className) {
     var existing = document.getElementById(id);
     if (existing) return existing;
@@ -57,8 +66,7 @@
     document.body.appendChild(el);
     el.addEventListener('click', function (e) {
       if (e.target === el || e.target.closest('[data-modal-close]')) {
-        el.hidden = true;
-        document.body.classList.remove('modal-open');
+        closeAllModals();
       }
     });
     return el;
@@ -66,8 +74,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      document.querySelectorAll('.sk-modal').forEach(function (m) { m.hidden = true; });
-      document.body.classList.remove('modal-open');
+      closeAllModals();
     }
   });
 
@@ -135,6 +142,58 @@
 
     qrModal.hidden = false;
     document.body.classList.add('modal-open');
+  });
+
+  /* YouTube Demo Modal ([data-video-id]) */
+  var videoModal = createModal('sk-video-modal', 'sk-modal--video');
+  videoModal.innerHTML =
+    '<div class="sk-modal-card sk-modal-card--wide">' +
+    '  <button type="button" class="sk-modal-close" data-modal-close aria-label="Close video">&times;</button>' +
+    '  <div class="sk-video-head">' +
+    '    <span class="badge badge--live">Official Demo</span>' +
+    '    <h3 class="sk-video-title"></h3>' +
+    '  </div>' +
+    '  <div class="sk-video-frame"></div>' +
+    '  <div class="sk-video-foot">' +
+    '    <a class="btn btn--ghost btn--sm sk-video-yt-link" href="#" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>' +
+    '  </div>' +
+    '</div>';
+
+  document.addEventListener('click', function (e) {
+    var vidBtn = e.target.closest('[data-video-id]');
+    if (!vidBtn) return;
+    e.preventDefault();
+    var vid = vidBtn.getAttribute('data-video-id');
+    if (!vid) return;
+    var title = vidBtn.getAttribute('data-video-title') || 'S.K. Studios Demo';
+    videoModal.querySelector('.sk-video-title').textContent = title;
+    videoModal.querySelector('.sk-video-yt-link').href = 'https://youtu.be/' + encodeURIComponent(vid);
+    var frame = videoModal.querySelector('.sk-video-frame');
+    frame.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0" ' +
+      'title="' + title.replace(/"/g, '&quot;') + '" ' +
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+      'allowfullscreen></iframe>';
+    videoModal.hidden = false;
+    document.body.classList.add('modal-open');
+  });
+
+  /* Inline Click-to-Play Guide Embeds ([data-yt-embed]) */
+  document.addEventListener('click', function (e) {
+    var facade = e.target.closest('[data-yt-embed]');
+    if (!facade) return;
+    e.preventDefault();
+    var vid = facade.getAttribute('data-yt-embed');
+    if (!vid) return;
+    var title = facade.getAttribute('data-yt-title') || 'S.K. Studios Video Demo';
+    var wrap = document.createElement('div');
+    wrap.className = 'yt-lite__frame';
+    wrap.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0" ' +
+      'title="' + title.replace(/"/g, '&quot;') + '" ' +
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+      'allowfullscreen></iframe>';
+    facade.replaceWith(wrap);
   });
 
   /* Copy-to-clipboard buttons (QR modal + /press/ pitch/bio) */
