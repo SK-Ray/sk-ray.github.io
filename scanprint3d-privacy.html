@@ -3,82 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - ScanPrint3D | S.K. Studios, LLC</title>
+  <title>Privacy Policy — ScanPrint3D | S.K. Studios, LLC</title>
+  <meta name="description" content="ScanPrint3D privacy policy: 100% on-device 3D scanning, zero personal data collection, zero tracking SDKs, and Apple StoreKit 2 one-time Pro Export purchase.">
+  <link rel="canonical" href="https://skstudiosllc.com/scanprint3d-privacy.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #f3f9fb;
-      --card: #ffffff;
-      --ink: #102636;
-      --muted: #4b6578;
-      --accent: #0b7a8f;
-      --border: #d2e4eb;
+    .policy-doc { max-width: 780px; margin: 0 auto; }
+    .policy-panel {
+      background: rgba(12, 20, 36, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 32px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 24px;
-      box-shadow: 0 6px 24px rgba(16, 38, 54, 0.06);
-    }
-    h1 { margin: 0 0 6px; font-size: 1.65rem; }
-    h2 { margin: 24px 0 8px; font-size: 1.12rem; color: var(--accent); }
-    .sub { margin: 0 0 20px; color: var(--muted); }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-    footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
+    .policy-panel h1 { margin: 0 0 6px; font-size: clamp(1.65rem, 3vw, 2.15rem); }
+    .policy-panel h2 { margin: 26px 0 8px; font-size: 1.12rem; color: #67e8f9; }
+    .policy-panel p, .policy-panel li { color: #cbd5e1; }
+    .policy-panel a { color: #38bdf8; font-weight: 600; text-decoration: none; }
+    .policy-panel a:hover { text-decoration: underline; }
+    .policy-panel code {
+      background: rgba(34, 211, 238, 0.12);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.88em;
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy</h1>
-    <p class="sub"><strong>ScanPrint3D</strong> &amp; <strong>S.K. Studios, LLC</strong> &middot; Effective November 25, 2026</p>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="./tv/">TV Utilities</a>
+        <a href="./apps/" class="is-active">3D &amp; Pro</a>
+        <a href="./games/">Games</a>
+        <a href="./guides/">Guides</a>
+        <a href="./press/">Press Kit</a>
+        <a href="./#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
 
-    <h2>Zero Personal Data Collection</h2>
-    <p>
-      <strong>S.K. Studios, LLC</strong> does not collect, upload, store, track, or sell any personal data, camera images, LiDAR depth maps, 3D models, device identifiers, or usage analytics from <strong>ScanPrint3D</strong>. The app contains <strong>no third-party advertising networks</strong> and <strong>no third-party analytics or tracking SDKs</strong>.
-    </p>
+  <main class="section section--pro">
+    <div class="container policy-doc">
+      <div class="breadcrumbs">
+        <a href="./">Home</a>
+        <span>/</span>
+        <a href="./apps/">3D &amp; Pro Apps</a>
+        <span>/</span>
+        <span>Privacy Policy</span>
+      </div>
 
-    <h2>100% On-Device Camera &amp; LiDAR Processing</h2>
-    <p>
-      ScanPrint3D uses your device&apos;s camera and LiDAR depth sensor solely during active scanning sessions to reconstruct 3D printable models locally on your iPhone or iPad. Temporary capture photos are automatically deleted after reconstruction finishes, and saved <code>.STL</code>, <code>.3MF</code>, and <code>.USDZ</code> files remain in your local app vault until you export, share, or delete them.
-    </p>
+      <article class="policy-panel">
+        <span class="badge badge--mint" style="margin-bottom:10px;">Data Not Collected</span>
+        <h1>Privacy Policy</h1>
+        <p style="color:var(--muted);margin-top:0;">
+          <strong>ScanPrint3D</strong> by <strong>S.K. Studios, LLC</strong> &middot; Effective December 12, 2026
+        </p>
 
-    <h2>Apple StoreKit 2 In-App Purchases</h2>
-    <p>
-      Optional one-time In-App Purchases (<em>Export Pro</em> and <em>Color Pro</em>) are processed directly by Apple through StoreKit 2. S.K. Studios, LLC never receives your payment details or personal Apple Account credentials. Information handled by Apple is governed by <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple&apos;s Privacy Policy</a>.
-    </p>
+        <h2>1. Zero Personal Data Collection</h2>
+        <p>
+          <strong>S.K. Studios, LLC</strong> does not collect, upload, store, track, or sell any personal data, camera images, Photo Library selections, LiDAR depth maps, 3D models, device identifiers, or usage analytics from <strong>ScanPrint3D</strong>. The app contains <strong>no third-party advertising networks</strong> and <strong>no third-party analytics or tracking SDKs</strong>.
+        </p>
 
-    <h2>Children&apos;s Privacy</h2>
-    <p>
-      Because we do not collect personal information from anyone, we do not knowingly collect personal information from children.
-    </p>
+        <h2>2. 100% On-Device Camera, LiDAR &amp; Photo Processing</h2>
+        <p>
+          ScanPrint3D accesses your camera and LiDAR sensor solely during active scanning sessions, and accesses only the specific images you choose when using <strong>FROM PHOTOS</strong>, to reconstruct 3D printable models locally on your iPhone or iPad. Capture frames are processed on-device, and exported <code>.STL</code>, <code>.3MF</code>, Multi-Color <code>.3MF</code>, <code>.USDZ</code>, and <code>.GLB</code> files stay strictly on your device unless you choose to share or save them via iOS system sheets.
+        </p>
 
-    <h2>Contact Us</h2>
-    <p>
-      Questions about this privacy policy? Email <a href="mailto:support@stinkykitties.com">support@stinkykitties.com</a> or visit the <a href="./scanprint3d.html">ScanPrint3D Support &amp; Scanning Guide</a>.
-    </p>
+        <h2>3. Optional Local Network Labs Setting</h2>
+        <p>
+          ScanPrint3D works 100% offline. An optional, disabled-by-default setting inside <strong>About</strong> allows users who explicitly enable it to connect to their own local-network companion tool over home Wi-Fi. No data is ever sent to S.K. Studios, LLC servers or third-party cloud services.
+        </p>
 
-    <footer>
-      &copy; 2026 S.K. Studios, LLC
-    </footer>
+        <h2>4. Apple StoreKit 2 In-App Purchase</h2>
+        <p>
+          The optional one-time In-App Purchase (<strong>ScanPrint3D Pro Export</strong>, <code>$9.99</code>) is processed directly by Apple through StoreKit 2. S.K. Studios, LLC never receives your payment details or personal Apple Account credentials. Information handled by Apple is governed by <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple&apos;s Privacy Policy</a>.
+        </p>
+
+        <h2>5. Children&apos;s Privacy</h2>
+        <p>
+          Because ScanPrint3D collects no personal information from anyone, we do not knowingly collect personal information from children.
+        </p>
+
+        <h2>6. Contact Us</h2>
+        <p>
+          Questions about this privacy policy? Email <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a>, review the <a href="./scanprint3d.html">ScanPrint3D Support &amp; Scanning Guide</a>, or visit the <a href="./apps/">ScanPrint3D overview page</a>.
+        </p>
+      </article>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./tv/">TV Utilities</a>
+        <a href="./apps/">3D &amp; Pro</a>
+        <a href="./games/">Games</a>
+        <a href="./scanprint3d.html">ScanPrint3D Guide</a>
+        <a href="./#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/qr.js"></script>
+  <script src="./assets/site.js"></script>
 </body>
 </html>

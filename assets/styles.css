@@ -1176,3 +1176,166 @@ img { display: block; max-width: 100%; height: auto; }
   height: 100%;
   border: 0;
 }
+
+/* 3D & Pro iOS Apps (ScanPrint3D Blueprint Showcase) */
+.section--pro {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.12), transparent 44%),
+    radial-gradient(circle at 88% 82%, rgba(52, 211, 153, 0.10), transparent 46%),
+    linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+    #060d18;
+  background-size: auto, auto, 32px 32px, 32px 32px, auto;
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.badge--cyan {
+  background: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.36);
+}
+
+.badge--mint {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.36);
+}
+
+.pro-spotlight {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  background: rgba(12, 20, 36, 0.88);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.pro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.pro-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, 0.09);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.pro-chip--mint {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.phone-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.phone-gallery--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.phone-shot {
+  background: #040811;
+  border: 1px solid rgba(34, 211, 238, 0.26);
+  border-radius: 20px;
+  padding: 7px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  cursor: zoom-in;
+}
+
+.phone-shot:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.65);
+}
+
+.phone-shot img {
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #070b14;
+}
+
+.phone-shot__cap {
+  margin-top: 8px;
+  padding: 0 4px 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pro-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pro-feature-card {
+  background: rgba(12, 20, 36, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.pro-feature-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: #67e8f9;
+}
+
+.pro-feature-card p,
+.pro-feature-card li {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.pro-feature-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.pro-feature-card li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 960px) {
+  .pro-spotlight,
+  .pro-feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .phone-gallery--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .phone-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .phone-gallery--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pro-spotlight {
+    padding: 18px;
+  }
+}
