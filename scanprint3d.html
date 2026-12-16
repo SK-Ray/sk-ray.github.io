@@ -113,7 +113,7 @@
         </div>
 
         <h2 id="modes">1. Choosing the Right Scan Mode</h2>
-        <p>ScanPrint3D gives you three dedicated on-device capture modes plus <strong>FROM PHOTOS</strong> import and a free <strong>Sample Model</strong> to practice trimming and slicing before scanning.</p>
+        <p>ScanPrint3D gives you three dedicated on-device capture modes plus <strong>FROM PHOTOS</strong>, <strong>Import Mesh</strong> (<code>.STL</code>, <code>.OBJ</code>, <code>.USDZ</code>, <code>.GLB</code>, <code>.GLTF</code>), and a free <strong>Sample Bananas</strong> model to practice trimming, carving, and test exports before scanning.</p>
         <div class="table-wrap">
           <table class="guide-table">
             <thead>
@@ -128,14 +128,14 @@
               <tr>
                 <td><strong>OBJECT</strong></td>
                 <td>Everyday tabletop &amp; room-scale objects (mugs, figures, shoes, parts, furniture)</td>
-                <td>Pro LiDAR + HD Photogrammetry inside a resizable 3D crop box with automatic millimeter scale</td>
-                <td>Tap the object to anchor the 3D box, size <code>W / D / H</code> with comfortable headroom, and walk smoothly across 2&ndash;3 height bands (<code>30&ndash;48</code> crisp shots).</td>
+                <td>Pro LiDAR + HD Photogrammetry supporting both <strong>Orbit</strong> (walk-around) and <strong>Spin</strong> (hands-free turntable) inside a resizable 3D crop box with automatic millimeter scale</td>
+                <td>Tap the object or use <strong>1-Tap AI Vision Subject Lock</strong> to auto-fit bounds (<code>6cm&ndash;3m</code>), leave comfortable headroom, and capture evenly across 2&ndash;3 height bands.</td>
               </tr>
               <tr>
-                <td><strong>TURNTABLE</strong></td>
-                <td>Tabletop items &amp; miniatures rotated on a lazy Susan</td>
-                <td>Stationary-camera turntable capture with desk/background masking &amp; <code>+ FLIP</code> support</td>
-                <td>Keep your phone steady on a stand or tabletop, rotate the object ~<code>15&deg;</code> between captures across 2 elevation rings, and use the Printable Tracking Mat for small items.</td>
+                <td><strong>MACRO</strong></td>
+                <td>Sub-<code>10cm</code> miniatures, coins, jewelry &amp; small tabletop parts (<code>2&ndash;15cm</code> close-up)</td>
+                <td>Close-up photogrammetry capture with foreground masking &amp; <code>+ FLIP</code> support</td>
+                <td>Keep steady close-up framing across 2 elevation rings, use good diffused lighting, and place tiny items on the Printable Matte Tracking Mat.</td>
               </tr>
               <tr>
                 <td><strong>FAST LIDAR</strong></td>
@@ -144,10 +144,10 @@
                 <td>Builds in seconds without waiting for photogrammetry &mdash; ideal for verifying clearances, enclosures, or rough room props.</td>
               </tr>
               <tr>
-                <td><strong>FROM PHOTOS &amp; Sample Model</strong></td>
-                <td>Existing photo sets or offline workflow testing</td>
-                <td>Import existing images from your Photo Library or inspect the built-in Sample Model</td>
-                <td>Great for testing <strong>Detail Carve</strong>, <strong>Flat Base Cut</strong>, and real printer bed fit right out of the box.</td>
+                <td><strong>FROM PHOTOS, Import Mesh &amp; Sample Bananas</strong></td>
+                <td>Existing photo sets, imported 3D meshes, or offline workflow testing</td>
+                <td>Reconstruct images from your Photo Library, import existing <code>.STL</code>/<code>.OBJ</code>/<code>.USDZ</code>/<code>.GLB</code>/<code>.GLTF</code> files, or inspect the built-in <strong>Sample Bananas</strong></td>
+                <td>Great for testing <strong>Detail Carve</strong>, <strong>6-Sided Box Crop</strong>, <strong>Any-Angle Plane Cut</strong>, <strong>Flat Base Cut</strong>, custom <strong>Set Cover</strong> thumbnails, and free test <code>.STL</code>/<code>.3MF</code>/<code>.GLB</code> exports on Sample Bananas right out of the box.</td>
               </tr>
             </tbody>
           </table>
@@ -208,7 +208,7 @@
           <li><strong>Inspect true geometry in <code>SOLID</code> &amp; <code>WIRE</code>:</strong> Check surface smoothness and watertight status before exporting.</li>
           <li><strong>On-Device Detail Carve:</strong> Emboss surface photo texture directly into physical 3D mesh geometry using <code>SUBTLE</code>, <code>CRISP</code>, or <code>DEEP</code> strength &mdash; perfect for embossed coins, stone, fabric, and miniatures.</li>
           <li><strong>Orient &amp; Flat Base Cut:</strong> Level the base and slide <strong>Flat Base Cut</strong> just high enough to trim tabletop skirt artifacts into a flat, sealed bottom that sticks cleanly to the print bed.</li>
-          <li><strong>Auto LiDAR mm Scale &amp; Printer Bed Check:</strong> Verify exact X &times; Y &times; Z millimeters (or override with one caliper measurement) against Bambu, Prusa, Ender, A1 Mini, or resin beds.</li>
+          <li><strong>Auto LiDAR mm Scale, 6-Sided Box Crop, Any-Angle Plane Cut &amp; Set Cover:</strong> Verify exact X &times; Y &times; Z millimeters (or override with one caliper measurement), trim stray background geometry cleanly with <strong>6-Sided Box Crop</strong> or <strong>Any-Angle Plane Cut</strong>, and save a custom <strong>Set Cover</strong> thumbnail for your Vault.</li>
           <li><strong>Export with Pro Export All-Access:</strong> Save watertight <code>.STL</code>, <code>.3MF</code>, <strong>Multi-Color <code>.3MF</code> Studio</strong> (2&ndash;16 filaments for Bambu Studio, OrcaSlicer &amp; PrusaSlicer), photo-textured <code>.USDZ</code>, or <code>.GLB</code> (glTF 2.0) directly to Files, AirDrop, or Email.</li>
         </ol>
 
@@ -245,7 +245,7 @@
         <h2 id="purchases">Requirements, Pro Export Purchase &amp; Privacy</h2>
         <ul>
           <li><strong>Supported Devices:</strong> iPhone &amp; iPad running <strong>iOS / iPadOS 17.0+</strong> (Pro LiDAR &amp; HD Object Capture supported on Apple LiDAR / Object Capture hardware; <code>FROM PHOTOS</code> and Sample Model inspection work on all supported iOS 17+ devices).</li>
-          <li><strong>Single One-Time Pro Export Unlock ($9.99):</strong> Scan, inspect, carve, and test the Sample Model for free. Unlock unlimited watertight <code>.STL</code>, <code>.3MF</code>, Multi-Color <code>.3MF</code> Studio, <code>.USDZ</code>, and <code>.GLB</code> exports with a single <strong>$9.99</strong> one-time purchase (Family Sharing enabled, zero subscriptions).</li>
+          <li><strong>Single One-Time Pro Export Unlock ($9.99):</strong> Scan, inspect, carve, and test free <code>.STL</code>, <code>.3MF</code>, and <code>.GLB</code> exports on <strong>Sample Bananas</strong>. Unlock unlimited watertight <code>.STL</code>, <code>.3MF</code>, Multi-Color <code>.3MF</code> Studio, <code>.USDZ</code>, and <code>.GLB</code> exports on your own scans with a single <strong>$9.99</strong> one-time purchase (Family Sharing enabled, zero subscriptions).</li>
           <li><strong>Restoring Purchases:</strong> Tap any export format (or open the Pro Export sheet) and tap <strong>Restore Previous Purchase</strong> while signed into the same Apple Account.</li>
           <li><strong>100% On-Device Privacy:</strong> All photos, LiDAR depth frames, 3D meshes, and exports stay on your device. Read the <a href="./scanprint3d-privacy.html">ScanPrint3D Privacy Policy</a> or return to <a href="./apps/">ScanPrint3D Overview</a>.</li>
         </ul>
