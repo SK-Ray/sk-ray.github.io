@@ -76,4 +76,20 @@
     <loc>https://skstudiosllc.com/privacy.html</loc>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://skstudiosllc.com/street-skate-tour.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skstudiosllc.com/street-skate-tour-privacy.html</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://skstudiosllc.com/woodshed.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skstudiosllc.com/woodshed-privacy.html</loc>
+    <priority>0.4</priority>
+  </url>
 </urlset>
