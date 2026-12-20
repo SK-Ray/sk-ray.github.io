@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to 3D Scan Real Objects on iPhone for Bambu Studio &amp; OrcaSlicer (No Subscriptions) — S.K. Studios</title>
+  <meta name="description" content="Scan real-world objects on iPhone or iPad into watertight millimeter-accurate STL and multi-color 3MF files for Bambu Studio, OrcaSlicer, PrusaSlicer, and Cura using ScanPrint3D — 100% on-device with zero subscriptions.">
+  <link rel="canonical" href="https://skstudiosllc.com/guides/3d-scan-iphone-bambu-orca-slicer/">
+  <meta property="og:title" content="How to 3D Scan Real Objects on iPhone for Bambu Studio &amp; OrcaSlicer (No Subscriptions)">
+  <meta property="og:description" content="Step-by-step workflow from real object to watertight STL and 2–16 filament Multi-Color .3MF on iPhone &amp; iPad using ScanPrint3D — zero cloud credits.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/guides/3d-scan-iphone-bambu-orca-slicer/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/apps/scanprint3d-s1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to 3D Scan Real Objects on iPhone for Bambu Studio &amp; OrcaSlicer (No Subscriptions)">
+  <meta name="twitter:description" content="Capture, Detail Carve, Flat Base Cut, and export Multi-Color .3MF Studio files directly on Apple Silicon.">
+  <meta name="twitter:image" content="https://skstudiosllc.com/assets/img/apps/scanprint3d-s1.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a LiDAR-equipped iPhone Pro or iPad Pro for 3D scanning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Live LiDAR and HD Object Capture modes (OBJECT, MACRO, and FAST LIDAR) require a LiDAR-equipped iPhone Pro or iPad Pro. FROM PHOTOS reconstruction, Import Mesh (.STL, .OBJ, .USDZ, .GLB, .GLTF), Detail Carve, Crop/Cut tools, and free Sample Bananas test exports work on all iOS and iPadOS 17.0+ devices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do ScanPrint3D Multi-Color .3MF files work in Bambu Studio and OrcaSlicer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multi-Color .3MF Studio quantizes your scan's color texture into 2 to 16 discrete filament slots inside a watertight millimeter .3MF archive. Open the .3MF directly in Bambu Studio, OrcaSlicer, or PrusaSlicer and map each slot to your AMS or MMU spool colors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my 3D scans uploaded to cloud servers or locked behind monthly credits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ScanPrint3D processes everything 100% offline on Apple Silicon with zero cloud uploads and zero subscriptions. You can test free .STL, .3MF, and .GLB exports on the built-in Sample Bananas model, then unlock unlimited exports on your own scans once for $9.99 (Family Sharing enabled)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I scan shiny, glossy, or tiny objects under 10 cm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For objects under 10 cm, switch to MACRO mode and place the item on our free printable 100%-scale Matte Tracking Mat PDF. For glossy, bare metal, or transparent subjects, use diffused lighting and lightly dust with washable dry shampoo, cornstarch, or vanishing 3D scanning spray."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../apps/" class="is-active">3D &amp; Pro</a>
+        <a href="../../games/">Games</a>
+        <a href="../">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section--pro">
+    <div class="container">
+      <article class="guide-article">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a> &rsaquo; <a href="../">Guides</a> &rsaquo; <span>3D Scan on iPhone for Bambu Studio &amp; OrcaSlicer</span>
+        </nav>
+
+        <div class="guide-meta">
+          <span class="badge badge--mint">ScanPrint3D &bull; Approved &bull; Launching Soon</span>
+          <span>Updated Dec 2026 &bull; 5 min read</span>
+        </div>
+
+        <h1 style="margin:0 0 12px;font-size:clamp(1.8rem,3.4vw,2.55rem);line-height:1.15;">How to 3D Scan Real Objects on iPhone for Bambu Studio &amp; OrcaSlicer (No Subscriptions)</h1>
+        <p style="font-size:1.08rem;color:var(--muted);">
+          Most mobile 3D scanners trap your meshes behind cloud upload queues, monthly credit limits, or expensive recurring subscriptions. With <strong>ScanPrint3D</strong>, every capture, relief carve, watertight repair, and multi-color <code>.3MF</code> export runs <strong>100% offline on your iPhone or iPad</strong> — ready to drop straight onto a Bambu Lab, Prusa, or Elegoo build plate with a single <strong>$9.99 one-time unlock</strong>.
+        </p>
+
+        <p style="background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.28);border-radius:12px;padding:12px 16px;font-size:0.93rem;color:#cbd5e1;">
+          <strong style="color:#a5f3fc;">Device Compatibility:</strong> Live LiDAR &amp; HD Object Capture (<code>OBJECT</code>, <code>MACRO</code>, <code>FAST LIDAR</code>) require a LiDAR-equipped iPhone Pro or iPad Pro. <code>FROM PHOTOS</code> reconstruction, <strong>Import Mesh</strong>, <strong>Detail Carve</strong>, Crop/Cut tools, and free <strong>Sample Bananas</strong> test exports work on all iOS / iPadOS 17.0+ devices.
+        </p>
+
+        <h2>4 Steps from Real Object to Slicer Bed</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-card__num">Step 1</span>
+            <h3>Choose Your Mode &amp; Lock the Subject</h3>
+            <p>Use <strong>OBJECT</strong> (Orbit or hands-free turntable Spin) for everyday items with <strong>1-Tap AI Vision Subject Lock</strong> inside a resizable 3D crop box. Switch to <strong>MACRO</strong> for sub-<code>10cm</code> miniatures on our <a href="../../scanprint3d-tracking-mat.pdf" style="color:#38bdf8;">printable Matte Tracking Mat PDF</a>, or <strong>FAST LIDAR</strong> for instant dimensional mockups.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 2</span>
+            <h3>Capture Quietly &amp; Seal the Underside</h3>
+            <p>Light the subject with soft, even, diffused light. Let <code>AUTO</code> snap sharp frames as you orbit, or toggle <code>TAP</code> for quiet manual shutter control. After <code>10+</code> frames on Pass 1, tap <strong>+ FLIP</strong> to turn the object over and stitch a full 360&deg; watertight hull.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 3</span>
+            <h3>Carve Detail, Trim Axes &amp; Flatten the Base</h3>
+            <p>Emboss surface texture into real 3D geometry with <strong>Detail Carve</strong> (<code>SUBTLE</code> / <code>CRISP</code> / <code>DEEP</code>). Remove stray table edges with <strong>6-Sided Box Crop</strong> or <strong>Any-Angle Plane Cut</strong>, then run <strong>Flat Base Cut</strong> so the model sits dead-flat on your build plate in calibrated millimeters.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 4</span>
+            <h3>Export Watertight .STL or Multi-Color .3MF</h3>
+            <p>Send repaired binary <code>.STL</code> or millimeter <code>.3MF</code> straight to Bambu Studio, OrcaSlicer, PrusaSlicer, or Cura. For AMS / MMU multi-color prints, open <strong>Multi-Color .3MF Studio</strong> to quantize textures into <strong>2&ndash;16 filament slots</strong> before saving via Files or AirDrop.</p>
+          </div>
+        </div>
+
+        <div class="phone-gallery" style="margin:26px 0;">
+          <div class="phone-shot" data-lightbox="../../assets/img/apps/scanprint3d-s1.webp" data-caption="ScanPrint3D — Tap to Lock &amp; Scan with On-Device AI Vision Subject Lock">
+            <img src="../../assets/img/apps/scanprint3d-s1.webp" alt="ScanPrint3D AI Vision Subject Lock capture screen">
+            <div class="phone-shot__cap">1. AI Lock &amp; Scan</div>
+          </div>
+          <div class="phone-shot" data-lightbox="../../assets/img/apps/scanprint3d-s2.webp" data-caption="ScanPrint3D — Carve Print-Ready Detail &amp; Flat Base Cut on Watertight Mesh">
+            <img src="../../assets/img/apps/scanprint3d-s2.webp" alt="ScanPrint3D Detail Carve and Flat Base Cut inspection screen">
+            <div class="phone-shot__cap">2. Carve &amp; Flat Base</div>
+          </div>
+          <div class="phone-shot" data-lightbox="../../assets/img/apps/scanprint3d-s3.webp" data-caption="ScanPrint3D — Multi-Color .3MF Studio (2–16 Filament Slots)">
+            <img src="../../assets/img/apps/scanprint3d-s3.webp" alt="ScanPrint3D Multi-Color 3MF Studio screen">
+            <div class="phone-shot__cap">3. Multi-Color .3MF</div>
+          </div>
+        </div>
+
+        <h2>Quick Tips Before You Hit Slice</h2>
+        <ul>
+          <li><strong>Verify real-world millimeters:</strong> Auto LiDAR scaling sets X &times; Y &times; Z dimensions automatically; if you need press-fit tolerances, double-check one span with calipers and apply a one-tap ruler override before exporting.</li>
+          <li><strong>Test your slicer pipeline free first:</strong> Load the built-in <strong>Sample Bananas</strong> model to practice Box Crop, Plane Cut, Detail Carve, and free test exports (<code>.STL</code>, <code>.3MF</code>, <code>.GLB</code>) right inside Bambu Studio or OrcaSlicer.</li>
+          <li><strong>Handle glossy or clear parts simply:</strong> Bare chrome, glass, and shiny plastic confuse optical tracking. Diffuse lighting plus a light dusting of washable dry shampoo or vanishing 3D spray fixes drop-outs immediately.</li>
+          <li><strong>Need multi-color filament mapping?</strong> In Bambu Studio or OrcaSlicer, drag in the exported <code>.3MF</code> file — each quantized color slot arrives ready to assign to your loaded AMS / MMU filaments.</li>
+        </ul>
+
+        <div class="guide-cta-box">
+          <div>
+            <h3>Explore ScanPrint3D (Zero Subscriptions)</h3>
+            <p>100% on-device scanning, free <strong>Sample Bananas</strong> test exports, and a single <strong>$9.99</strong> one-time Pro Export unlock with Family Sharing.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn--primary" href="../../apps/">View Features &amp; Gallery</a>
+            <a class="btn btn--ghost" href="../../scanprint3d-tracking-mat.pdf">Download Tracking Mat PDF</a>
+            <a class="btn btn--ghost" href="../../scanprint3d.html">Full Scanning Guide</a>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Do I need a LiDAR-equipped iPhone Pro or iPad Pro?</h3>
+          <p>Live LiDAR and HD Object Capture modes (<code>OBJECT</code>, <code>MACRO</code>, <code>FAST LIDAR</code>) require a LiDAR-equipped iPhone Pro or iPad Pro. <code>FROM PHOTOS</code> reconstruction, <strong>Import Mesh</strong>, <strong>Detail Carve</strong>, Crop/Cut tools, and free <strong>Sample Bananas</strong> exports run on all iOS and iPadOS 17.0+ devices.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does ScanPrint3D upload my scans to the cloud?</h3>
+          <p>No — release builds run 100% offline on Apple Silicon with zero cloud uploads, zero analytics, and zero ads. Files only leave your device when you explicitly AirDrop, email, or save them via iOS system sheets.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which slicers work with ScanPrint3D exports?</h3>
+          <p>Watertight binary <code>.STL</code> and millimeter <code>.3MF</code> work across Bambu Studio, OrcaSlicer, PrusaSlicer, Cura, and Chitubox. <strong>Multi-Color .3MF Studio</strong> outputs 2&ndash;16 discrete filament slots ideal for AMS and MMU printers, while <code>.USDZ</code> and <code>.GLB</code> cover AR Quick Look, Blender, and game engines.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../apps/">3D &amp; Pro</a>
+        <a href="../">All Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="https://www.youtube.com/@SKStudiosApps" target="_blank" rel="noopener">YouTube</a>
+        <a href="../../scanprint3d-privacy.html">ScanPrint3D Privacy</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
