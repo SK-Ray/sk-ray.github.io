@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC</title>
+  <meta name="description" content="Official support, keyboard &amp; mouse controls, supported 3D formats (.STL, Bambu/OrcaSlicer .3MF, .GLB, .GLTF, .OBJ, .PLY), and Explorer thumbnail troubleshooting for MeshLoupe on Windows 10 &amp; 11.">
+  <link rel="canonical" href="https://skstudiosllc.com/meshloupe.html">
+  <meta property="og:title" content="MeshLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC">
+  <meta property="og:description" content="Interactive Alt+P Preview Pane controls, [S] Save as Thumbnail workflow, per-format toggles, and Windows Explorer troubleshooting for MeshLoupe.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/meshloupe.html">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/apps/meshloupe-s1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MeshLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC">
+  <meta name="twitter:description" content="Controls, Bambu/OrcaSlicer multi-color .3MF support, and Windows 11 Explorer thumbnail tips for MeshLoupe.">
+  <meta name="twitter:image" content="https://skstudiosllc.com/assets/img/apps/meshloupe-s1.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which 3D file formats does MeshLoupe preview in Windows Explorer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MeshLoupe renders Direct3D 11 4x MSAA Explorer thumbnails and interactive Alt+P 3D previews for .STL (binary and ASCII), .3MF (including Bambu Studio, OrcaSlicer, and PrusaSlicer multi-object and painted multi-color files), .GLB, .GLTF (with embedded or external PNG/JPEG textures), .OBJ (with companion .MTL materials), and .PLY (ASCII and binary with vertex colors)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I fix a 3D model thumbnail that looks sideways or upside-down in File Explorer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the File Explorer Preview Pane (press Alt+P) or right-click the file and choose Open in MeshLoupe / Customize Thumbnail. Toggle Up: Y / Z if needed, orbit and zoom to your preferred angle and shading style, and click Save as Thumbnail (or press S). Windows Explorer updates that file's icon immediately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I keep Windows' stock .3MF handler or disable specific file extensions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Launch MeshLoupe and click Settings / Formats (or press F2). You can toggle .glb, .gltf, .stl, .obj, .ply, and .3mf individually with one click, and click Clear Thumbnail Cache / Refresh Explorer anytime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does MeshLoupe upload my 3D files to the cloud or run background processes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. MeshLoupe is a ~615 KB pure native C++17 and Direct3D 11 Windows Shell Extension that runs 100% offline on your local GPU only when Explorer requests a thumbnail or preview. There are no background tray daemons, no cloud uploads, no analytics, and no subscriptions."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <style>
+    .guide-doc { max-width: 880px; margin: 0 auto; }
+    .guide-card-panel {
+      background: rgba(12, 20, 36, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    }
+    .guide-card-panel h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+    .guide-card-panel h2 {
+      margin: 30px 0 12px;
+      font-size: 1.2rem;
+      color: #67e8f9;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .guide-card-panel h3 { margin: 18px 0 6px; font-size: 1rem; color: #fff; }
+    .guide-card-panel p, .guide-card-panel li { color: #cbd5e1; }
+    .guide-card-panel a { color: #38bdf8; font-weight: 600; text-decoration: none; }
+    .guide-card-panel a:hover { text-decoration: underline; }
+    .guide-card-panel code {
+      background: rgba(34, 211, 238, 0.12);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+    }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+    .toc a {
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      color: #a5f3fc !important;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 12px; border: 1px solid var(--border); }
+    .guide-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; background: #0a1220; }
+    .guide-table th, .guide-table td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .guide-table th { background: rgba(34, 211, 238, 0.08); color: #67e8f9; font-weight: 700; }
+    .support-callout {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="./tv/">TV Utilities</a>
+        <a href="./apps/" class="is-active">3D &amp; Pro</a>
+        <a href="./games/">Games</a>
+        <a href="./guides/">Guides</a>
+        <a href="./press/">Press Kit</a>
+        <a href="./#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section--pro">
+    <div class="container guide-doc">
+      <div class="breadcrumbs">
+        <a href="./">Home</a>
+        <span>/</span>
+        <a href="./apps/">3D &amp; Pro Apps</a>
+        <span>/</span>
+        <a href="./apps/meshloupe/">MeshLoupe</a>
+        <span>/</span>
+        <span>Support &amp; User Guide</span>
+      </div>
+
+      <article class="guide-card-panel">
+        <span class="badge badge--cyan" style="margin-bottom:10px;">Official Support &amp; User Guide</span>
+        <h1>MeshLoupe &mdash; Windows Explorer 3D Guide &amp; Help</h1>
+        <p style="color:var(--muted);margin-top:0;">
+          Interactive controls, per-file custom thumbnail stamping, format compatibility, and Windows 10/11 File Explorer troubleshooting for <strong>MeshLoupe</strong> by <strong>S.K. Studios, LLC</strong>.
+        </p>
+
+        <div class="support-callout">
+          <strong>Need help or found a 3D file that won&apos;t preview?</strong><br>
+          Email <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a> with your Windows version (Windows 10 or Windows 11 build), GPU model, and the file format (<code>.stl</code>, <code>.3mf</code>, <code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, or <code>.ply</code>).<br>
+          <span style="display:block;margin-top:8px;font-size:0.9rem;"><strong>Step-by-Step Windows 11 Guides:</strong> <a href="./guides/windows-11-stl-3mf-thumbnails/">STL &amp; Multi-Color 3MF Thumbnails Guide &rarr;</a> &nbsp;&bull;&nbsp; <a href="./guides/windows-11-glb-obj-explorer-preview/">GLB, GLTF, OBJ &amp; PLY Preview Guide &rarr;</a></span>
+        </div>
+
+        <div class="toc">
+          <a href="#quickstart">1. Quick Start in Explorer</a>
+          <a href="#controls">2. Controls &amp; Shortcuts</a>
+          <a href="#formats">3. Supported 3D Formats</a>
+          <a href="#settings">4. Per-Format Toggles &amp; Cache</a>
+          <a href="#troubleshooting">5. Troubleshooting</a>
+          <a href="#privacy">System Requirements &amp; Privacy</a>
+        </div>
+
+        <h2 id="quickstart">1. Quick Start in Windows File Explorer</h2>
+        <ol>
+          <li><strong>View 3D Thumbnails:</strong> Open any folder containing 3D models in Windows File Explorer and switch View to <strong>Medium icons</strong>, <strong>Large icons</strong>, or <strong>Extra large icons</strong> (<code>Ctrl+Shift+2</code>).</li>
+          <li><strong>Open the Interactive 3D Preview Pane (<code>Alt+P</code>):</strong> Press <strong><code>Alt+P</code></strong> inside File Explorer (or click <em>View &gt; Show &gt; Preview pane</em> on Windows 11), then click any supported 3D file to orbit, pan, zoom, and inspect physical <code>W &times; D &times; H</code> dimensions live.</li>
+          <li><strong>Stamp a Custom Thumbnail Angle (<code>S</code>):</strong> If a downloaded mesh faces backwards or lies sideways, frame the best angle in the Preview Pane (or right-click the file &rarr; <strong>Open in MeshLoupe / Customize Thumbnail...</strong>) and click <strong>Save as Thumbnail</strong> (or press <code>S</code>). Explorer refreshes that file&apos;s icon immediately.</li>
+        </ol>
+
+        <h2 id="controls">2. Interactive Controls (Preview Pane &amp; Standalone Studio)</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Input / Button</th>
+                <th>Shortcut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Left Mouse Drag</strong></td>
+                <td>Arrow Keys</td>
+                <td>Orbit / Tilt camera around the 3D model (<code>Yaw</code> &amp; <code>Pitch</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Right / Middle Mouse Drag</strong></td>
+                <td><code>Shift</code> + Left Drag</td>
+                <td>Pan / Re-center model horizontally and vertically</td>
+              </tr>
+              <tr>
+                <td><strong><code>Ctrl</code> + Left Mouse Drag</strong></td>
+                <td>&mdash;</td>
+                <td>Roll / Twist camera orientation</td>
+              </tr>
+              <tr>
+                <td><strong>Mouse Scroll Wheel</strong></td>
+                <td>&mdash;</td>
+                <td>Smooth Zoom In / Out (<code>0.15&times;</code> to <code>25&times;</code>)</td>
+              </tr>
+              <tr>
+                <td><strong><code>Save as Thumbnail</code></strong></td>
+                <td><code>S</code></td>
+                <td>Stamp current camera angle, up-axis, shading &amp; backdrop as the file&apos;s Windows Explorer icon</td>
+              </tr>
+              <tr>
+                <td><strong><code>Reset View</code></strong> / Double-Click</td>
+                <td><code>R</code></td>
+                <td>Reset camera to automatic tight bounding-sphere framing</td>
+              </tr>
+              <tr>
+                <td><strong><code>Clear Custom</code></strong></td>
+                <td>&mdash;</td>
+                <td>Delete saved custom thumbnail for this file and revert to automatic default framing</td>
+              </tr>
+              <tr>
+                <td><strong><code>Up: Y / Z</code></strong></td>
+                <td><code>U</code></td>
+                <td>Switch between Y-up (glTF/OBJ standard) and Z-up (CAD STL / 3MF build-plate standard)</td>
+              </tr>
+              <tr>
+                <td><strong><code>Shade</code></strong></td>
+                <td><code>W</code></td>
+                <td>Cycle <code>Studio PBR</code> &rarr; <code>Clay</code> &rarr; <code>Solid + Wireframe</code> &rarr; <code>Pure Wireframe</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>Grid</code></strong></td>
+                <td><code>G</code></td>
+                <td>Toggle 3D perspective floor grid</td>
+              </tr>
+              <tr>
+                <td><strong><code>Bg</code></strong></td>
+                <td><code>B</code></td>
+                <td>Cycle <code>Dark Slate</code> &rarr; <code>Neutral Gray</code> &rarr; <code>Light Studio</code> &rarr; <code>CAD Blueprint</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>Settings / Formats</code></strong> <em>(Standalone)</em></td>
+                <td><code>F2</code> or <code>,</code></td>
+                <td>Toggle active Explorer file extensions &amp; clear Windows thumbnail cache</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="formats">3. Supported 3D Formats &amp; Special Features</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Default Up-Axis &amp; Units</th>
+                <th>Supported Features &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>.STL</code></strong></td>
+                <td>Z-up &bull; <code>mm</code></td>
+                <td>Binary &amp; ASCII meshes, automatic 44&deg; crease-angle smooth normals, Materialise/VisCAM 15-bit per-facet colors, tested up to 2,000,000+ triangles.</td>
+              </tr>
+              <tr>
+                <td><strong><code>.3MF</code></strong></td>
+                <td>Z-up &bull; <code>mm</code></td>
+                <td>Core 3MF <code>basematerials</code>/<code>colorgroup</code>, external production <code>/3D/Objects/*.model</code> components, unit conversion to <code>mm</code>, and <strong>Bambu Studio / OrcaSlicer / PrusaSlicer</strong> <code>filament_colour</code> + sub-triangle <code>paint_color</code> decoding.</td>
+              </tr>
+              <tr>
+                <td><strong><code>.GLB</code> &amp; <code>.GLTF</code></strong></td>
+                <td>Y-up &bull; <code>m</code></td>
+                <td>glTF 2.0 binary &amp; JSON, embedded/external PNG &amp; JPEG <code>baseColorTexture</code>, <code>KHR_texture_transform</code>, <code>pbrSpecularGlossiness</code> fallback, vertex colors, and multi-node hierarchies. Shows a diagnostic notice if a file requires Draco/Meshopt decompression.</td>
+              </tr>
+              <tr>
+                <td><strong><code>.OBJ</code> (+ <code>.MTL</code>)</strong></td>
+                <td>Y-up &bull; <code>units</code></td>
+                <td>Triangles &amp; N-gon polygons, negative relative indices, per-vertex RGB colors, companion <code>.mtl</code> diffuse colors &amp; <code>map_Kd</code> textures. Automatically ignores Visual Studio binary COFF <code>.obj</code> compiler files.</td>
+              </tr>
+              <tr>
+                <td><strong><code>.PLY</code></strong></td>
+                <td>Y-up &bull; <code>units</code></td>
+                <td>ASCII, Binary Little-Endian, and Binary Big-Endian Stanford Polygon meshes with per-vertex and per-face RGB/RGBA colors.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="settings">4. Per-Format Toggles &amp; Clearing the Windows Thumbnail Cache</h2>
+        <ul>
+          <li><strong>Toggle Extensions Live:</strong> Open <strong>MeshLoupe</strong> from the Start Menu and click <strong>Settings / Formats</strong> (<code>F2</code>). Click any row (<code>.glb</code>, <code>.gltf</code>, <code>.stl</code>, <code>.obj</code>, <code>.ply</code>, <code>.3mf</code>) to enable or disable MeshLoupe for that format.</li>
+          <li><strong>Restoring Stock Windows <code>.3MF</code>:</strong> Toggling <code>.3mf</code> to <strong>OFF</strong> cleanly restores Windows&apos; built-in static 3MF handler without affecting your other 5 formats.</li>
+          <li><strong>Refresh Cached Icons:</strong> If Windows Explorer is still displaying old generic file icons after installation, click <strong>Clear Thumbnail Cache / Refresh Explorer</strong> inside Settings.</li>
+        </ul>
+
+        <h2 id="troubleshooting">5. Quick Troubleshooting</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Cause</th>
+                <th>Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Explorer shows generic icons instead of thumbnails</strong></td>
+                <td>Explorer view is set to <em>Details</em>/<em>List</em>, or <em>Always show icons, never thumbnails</em> is enabled in Folder Options</td>
+                <td>Switch Explorer to <strong>Large icons</strong>, open Explorer <em>Options &gt; View</em>, uncheck <strong>Always show icons, never thumbnails</strong>, and click <strong>Clear Thumbnail Cache</strong> in MeshLoupe Settings.</td>
+              </tr>
+              <tr>
+                <td><strong>Preview Pane says &ldquo;Sliced G-code 3MF archive&rdquo;</strong></td>
+                <td>File is a <code>*.gcode.3mf</code> print-cache archive containing sliced toolpaths without source triangle meshes</td>
+                <td>Preview the source <code>.3mf</code> project file exported before G-code-only export.</td>
+              </tr>
+              <tr>
+                <td><strong>Preview Pane says &ldquo;Unsupported glTF Draco compression&rdquo;</strong></td>
+                <td>File uses <code>KHR_draco_mesh_compression</code> or <code>EXT_meshopt_compression</code></td>
+                <td>Re-export the model from Blender or gltfpack as standard uncompressed <code>.glb</code> / <code>.gltf</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>External <code>.gltf</code> textures appear white in Explorer thumbnails</strong></td>
+                <td>Separate-file <code>.gltf</code> is inside a <code>.zip</code> archive or missing its companion <code>.bin</code> / texture folder</td>
+                <td>Extract the <code>.zip</code> folder so companion <code>.bin</code> and texture files sit alongside the <code>.gltf</code>, or pack into a single self-contained <code>.glb</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="privacy">System Requirements &amp; 100% Offline Privacy</h2>
+        <ul>
+          <li><strong>OS &amp; Hardware:</strong> 64-bit <strong>Windows 10 (version 2004 / build 19041+)</strong> or <strong>Windows 11</strong> with any Direct3D 11 GPU (includes automatic WARP software fallback on virtual machines / Remote Desktop).</li>
+          <li><strong>Zero Cloud &amp; Zero Telemetry:</strong> MeshLoupe renders all thumbnails and 3D previews 100% locally on your PC. Read the <a href="./meshloupe-privacy.html">MeshLoupe Privacy Policy</a> or return to the <a href="./apps/meshloupe/">MeshLoupe Product Page</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./tv/">TV Utilities</a>
+        <a href="./apps/">3D &amp; Pro</a>
+        <a href="./apps/meshloupe/">MeshLoupe</a>
+        <a href="./games/">Games</a>
+        <a href="./guides/">Guides</a>
+        <a href="./press/">Press Kit</a>
+        <a href="./meshloupe-privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/qr.js"></script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

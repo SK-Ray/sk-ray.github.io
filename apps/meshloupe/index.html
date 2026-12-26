@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshLoupe — Windows 11 &amp; 10 Explorer 3D Thumbnails &amp; Preview Pane | S.K. Studios, LLC</title>
+  <meta name="description" content="Instant Direct3D 11 4x MSAA 3D thumbnails, live 60 FPS Alt+P Explorer Preview Pane, and 1-key [S] Save as Thumbnail for STL, Bambu/OrcaSlicer multi-color 3MF, GLB, GLTF, OBJ, and PLY on Windows 10 &amp; 11.">
+  <link rel="canonical" href="https://skstudiosllc.com/apps/meshloupe/">
+  <meta property="og:title" content="MeshLoupe — Windows Explorer 3D Thumbnails &amp; Interactive Preview Pane">
+  <meta property="og:description" content="~615 KB native C++17 &amp; Direct3D 11 Windows Explorer extension for STL, multi-color 3MF, GLB, GLTF, OBJ &amp; PLY. Zero Electron, zero subscriptions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skstudiosllc.com/apps/meshloupe/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/apps/meshloupe-s1.webp">
+  <meta property="og:image:alt" content="MeshLoupe interactive 3D preview pane and millimeter dimensions readout for multi-color 3MF">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MeshLoupe — Windows Explorer 3D Thumbnails &amp; Interactive Preview Pane">
+  <meta name="twitter:description" content="~615 KB native C++17 &amp; Direct3D 11 Windows Explorer extension for STL, Bambu/OrcaSlicer multi-color 3MF, GLB, GLTF, OBJ &amp; PLY.">
+  <meta name="twitter:image" content="https://skstudiosllc.com/assets/img/apps/meshloupe-s1.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MeshLoupe",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10 (64-bit, 2004+), Windows 11 (64-bit)",
+    "url": "https://skstudiosllc.com/apps/meshloupe/",
+    "image": "https://skstudiosllc.com/assets/img/apps/meshloupe-icon.webp",
+    "screenshot": "https://skstudiosllc.com/assets/img/apps/meshloupe-s1.webp",
+    "description": "Ultra-fast ~615 KB native C++17 and Direct3D 11 Windows File Explorer Shell Extension providing 4x MSAA 3D thumbnails, a live 60 FPS Alt+P interactive 3D Preview Pane, physical W x D x H dimension readouts, and per-file [S] Save as Thumbnail angle stamping across STL, Bambu/OrcaSlicer multi-color 3MF, GLB, GLTF, OBJ (+MTL), and PLY.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "S.K. Studios, LLC",
+      "url": "https://skstudiosllc.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "7.99",
+      "priceCurrency": "USD",
+      "name": "One-Time Purchase ($4.99 Launch Special / $7.99 Standard — Zero Subscriptions)"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <style>
+    .desktop-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .desktop-shot {
+      background: #080e1a;
+      border: 1px solid var(--border-bright);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .desktop-shot:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+    }
+    .desktop-shot img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .desktop-shot__cap {
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    @media (max-width: 780px) {
+      .desktop-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../" class="is-active">3D &amp; Pro</a>
+        <a href="../../games/">Games</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="store-launch" class="section section--pro" style="padding:54px 0 48px;">
+      <div class="container">
+        <div class="breadcrumbs" style="margin-bottom:18px;">
+          <a href="../../">Home</a>
+          <span>/</span>
+          <a href="../">3D &amp; Pro Apps</a>
+          <span>/</span>
+          <span>MeshLoupe</span>
+        </div>
+
+        <div class="hero-grid" style="align-items:start;">
+          <div>
+            <div class="app-card__top" style="margin-bottom:14px;">
+              <img class="app-icon" style="width:68px;height:68px;border-radius:16px;" src="../../assets/img/apps/meshloupe-icon.webp" alt="MeshLoupe app icon">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;">Windows 11 &amp; 10 File Explorer Shell Extension</span>
+                <h1 style="margin:0;font-size:clamp(1.95rem,3.6vw,2.75rem);line-height:1.12;letter-spacing:-0.025em;">MeshLoupe</h1>
+              </div>
+            </div>
+
+            <div class="app-meta" style="margin-bottom:14px;">
+              <span class="badge badge--review">Coming Soon &bull; Microsoft Store</span>
+              <span class="badge badge--cyan">Windows 11 &amp; 10 (64-bit)</span>
+              <span class="badge badge--mint">$4.99 Launch &bull; $7.99 One-Time</span>
+            </div>
+
+            <p class="hero-lead" style="margin-bottom:16px;font-size:1.04rem;">
+              Bring instant <strong>Direct3D 11 4&times; MSAA 3D thumbnails</strong> and a live 60&nbsp;FPS <strong><code>Alt+P</code> interactive 3D Preview Pane</strong> to Windows File Explorer for <strong>.STL</strong>, <strong>Bambu Studio &amp; OrcaSlicer multi-color .3MF</strong>, <strong>.GLB</strong>, <strong>.GLTF</strong>, <strong>.OBJ (+ .MTL)</strong>, and <strong>.PLY</strong> &mdash; built in ~615&nbsp;KB of pure native C++17 with zero Electron bloat and zero subscriptions.
+            </p>
+
+            <div class="pro-chips" aria-label="Key capabilities">
+              <span class="pro-chip">IThumbnailProvider (4&times; MSAA)</span>
+              <span class="pro-chip">Live Alt+P 3D Preview Pane</span>
+              <span class="pro-chip pro-chip--mint">[S] Save Custom Angle as Icon</span>
+              <span class="pro-chip pro-chip--mint">Bambu &amp; OrcaSlicer Painted .3MF</span>
+              <span class="pro-chip">W &times; D &times; H mm Dimensions</span>
+              <span class="pro-chip">~615 KB C++17 &bull; Zero Bloat</span>
+            </div>
+
+            <div class="hero-actions" style="margin-top:22px;margin-bottom:0;">
+              <a class="btn btn--primary" href="../../meshloupe.html">User Guide &amp; Controls</a>
+              <a class="btn btn--ghost" href="../../guides/windows-11-stl-3mf-thumbnails/">Windows 11 STL &amp; 3MF Guide</a>
+              <a class="btn btn--ghost" href="../../guides/windows-11-glb-obj-explorer-preview/">GLB &amp; OBJ Explorer Guide</a>
+              <a class="btn btn--ghost" href="../../meshloupe-privacy.html">Privacy Policy</a>
+            </div>
+            <p style="margin:14px 0 0;font-size:0.86rem;color:var(--muted);line-height:1.5;">
+              <strong style="color:#a5f3fc;">Microsoft Store Release:</strong> Launching on the Microsoft Store for Windows 10 (version 2004+) &amp; Windows 11 x64 at a <strong>$4.99 14-day launch special</strong> ($7.99 regular one-time purchase — zero recurring fees, 100% offline GPU rendering).
+            </p>
+          </div>
+
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/meshloupe-s1.webp" data-caption="MeshLoupe — Live Alt+P 3D Preview Pane with multi-object painted 3MF, W x D x H mm dimensions, and Save as Thumbnail">
+            <img src="../../assets/img/apps/meshloupe-s1.webp" alt="MeshLoupe interactive 3D preview pane showing a multi-color 3MF model with millimeter dimensions">
+            <div class="desktop-shot__cap">Live <code>Alt+P</code> Preview Pane &bull; <code>[S] Save as Thumbnail</code> &bull; Millimeter Readout</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Desktop Screenshot Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge--cyan" style="margin-bottom:8px;">Visual Walkthrough</span>
+            <h2>Built for 3D Makers, Bambu/OrcaSlicer Users &amp; Game Devs</h2>
+            <p>Click any screenshot to inspect full resolution. Every thumbnail and preview frame renders locally on your Direct3D 11 GPU.</p>
+          </div>
+        </div>
+
+        <div class="desktop-gallery">
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/meshloupe-s1.webp" data-caption="1. Interactive Alt+P Preview Pane — Orbit, pan, zoom, toggle Up: Y/Z &amp; PBR/Clay/Wireframe, and read exact W x D x H dimensions">
+            <img src="../../assets/img/apps/meshloupe-s1.webp" alt="MeshLoupe interactive 3D preview pane with toolbar and dimensions">
+            <div class="desktop-shot__cap">1. Interactive <code>Alt+P</code> Preview &amp; Physical <code>W &times; D &times; H</code> Readout</div>
+          </div>
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/meshloupe-s2.webp" data-caption="2. Bambu Studio &amp; OrcaSlicer Multi-Color .3MF — Decodes filament palettes and sub-triangle TriangleSelector paint_color data directly">
+            <img src="../../assets/img/apps/meshloupe-s2.webp" alt="MeshLoupe rendering a 32,000-triangle brush-painted multi-color OrcaSlicer 3MF model">
+            <div class="desktop-shot__cap">2. Bambu Studio &amp; OrcaSlicer Multi-Color <code>paint_color</code> .3MF</div>
+          </div>
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/meshloupe-s3.webp" data-caption="3. Six Maker &amp; Game-Dev Formats — Embedded PNG/JPEG textured GLB/GLTF, multi-material OBJ+MTL, vertex-colored PLY, and CAD STL">
+            <img src="../../assets/img/apps/meshloupe-s3.webp" alt="MeshLoupe 4-up render of textured GLB crate, multi-material OBJ pawn, vertex-colored PLY shell, and CAD STL gear">
+            <div class="desktop-shot__cap">3. Textured <code>.GLB/.GLTF</code>, Multi-Material <code>.OBJ+.MTL</code>, <code>.PLY</code> &amp; <code>.STL</code></div>
+          </div>
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/meshloupe-s4.webp" data-caption="4. PerMonitorV2 High-DPI Format Manager — 1-click toggle per extension (.glb, .gltf, .stl, .obj, .ply, .3mf) + Thumbnail Cache refresh">
+            <img src="../../assets/img/apps/meshloupe-s4.webp" alt="MeshLoupe Explorer Formats and Thumbnail Cache settings screen">
+            <div class="desktop-shot__cap">4. 1-Click Per-Format Toggles &amp; Explorer Thumbnail Cache Refresh</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Feature Matrix -->
+    <section class="section section--elev">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge--mint" style="margin-bottom:8px;">Why MeshLoupe</span>
+            <h2>Replace Windows 3D Viewer Without Background Bloat</h2>
+            <p>Engineered to feel like part of Windows itself &mdash; instant, crash-hardened, and respectful of your system resources.</p>
+          </div>
+        </div>
+
+        <div class="pro-feature-grid">
+          <article class="pro-feature-card">
+            <h3>1. Six Complete 3D Formats</h3>
+            <ul>
+              <li><strong><code>.STL</code> (Binary &amp; ASCII):</strong> Fast crease-angle normal smoothing, VisCAM/Magics 15-bit color support, and automatic Z-up millimeter framing.</li>
+              <li><strong><code>.3MF</code> (Multi-Object &amp; Painted):</strong> Standard <code>basematerials</code> plus <strong>Bambu Studio &amp; OrcaSlicer</strong> filament palettes, external production sub-models, and recursive <code>paint_color</code> sub-triangle decoding.</li>
+              <li><strong><code>.GLB</code> &amp; <code>.GLTF</code>:</strong> Embedded/external PNG &amp; JPEG PBR textures, <code>KHR_texture_transform</code>, vertex colors, multi-node transforms, and clear diagnostic banners on Draco-compressed files.</li>
+              <li><strong><code>.OBJ (+ .MTL)</code> &amp; <code>.PLY</code>:</strong> Multi-material diffuse colors/textures, N-gons, ASCII/Binary PLY vertex colors, and instant rejection of Visual Studio binary COFF <code>.obj</code> files.</li>
+            </ul>
+          </article>
+
+          <article class="pro-feature-card">
+            <h3>2. Live <code>Alt+P</code> + <code>[S] Save as Thumbnail</code></h3>
+            <ul>
+              <li><strong>No Slicer Boot Wait:</strong> Select any model in File Explorer with <code>Alt+P</code> open to orbit (Left-drag), pan (Right-drag), roll (Ctrl-drag), and zoom (Wheel) at 60&nbsp;FPS.</li>
+              <li><strong>Stamp Custom File Icons (<code>S</code>):</strong> Fix upside-down, backwards, or off-axis meshes right inside Explorer &mdash; frame the clearest angle and press <strong><code>S</code></strong> to stamp that exact 512&times;512 view as the file&apos;s Explorer icon.</li>
+              <li><strong>4 Studio Shading &amp; Backdrop Modes:</strong> Cycle <code>Studio PBR</code>, <code>Sculpt Clay</code>, <code>Solid + Wireframe</code>, and <code>Pure Wireframe</code> across Dark Slate, Neutral Gray, Light Gallery, and CAD Blueprint themes.</li>
+              <li><strong>Physical Dimensions Readout:</strong> Instant triangle count, vertex count, and <code>W &times; D &times; H</code> bounding-box dimensions (<code>mm</code>, <code>m</code>, or <code>units</code>).</li>
+            </ul>
+          </article>
+
+          <article class="pro-feature-card">
+            <h3>3. Shell-Safe Native C++17 &amp; High-DPI</h3>
+            <ul>
+              <li><strong>~615 KB Zero-Dependency Binary:</strong> Pure Win32 COM + Direct3D 11 + WIC. Zero Electron, zero WebView2, zero Python runtime, and zero background tray process.</li>
+              <li><strong>Hardened <code>dllhost</code> / <code>prevhost</code> Safety:</strong> Dual C++ exception &amp; Win32 SEH fault boundaries, strict zip-bomb/overflow caps, D3D11 device-lost recovery, and tested on 2,000,000-triangle scans.</li>
+              <li><strong><code>PerMonitorV2</code> 4K Scaling:</strong> Crisp ClearType toolbar, 3D XYZ orientation gizmo, and Settings UI across mixed-DPI monitors.</li>
+              <li><strong>1-Click Format Control:</strong> Toggle individual extensions on or off anytime (including restoring Windows&apos; stock <code>.3mf</code> handler in one click) and clear the Explorer thumbnail cache instantly.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-strip">
+          <div>
+            <h3>Pair MeshLoupe on Windows with ScanPrint3D on iPhone &amp; iPad</h3>
+            <p>Scan real-world objects into watertight <code>.STL</code> and Multi-Color <code>.3MF</code> on iOS with <strong>ScanPrint3D</strong>, then inspect and organize your entire print library in Windows Explorer with <strong>MeshLoupe</strong>.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn--primary" href="../">Explore ScanPrint3D (iOS)</a>
+            <a class="btn btn--ghost" href="../../guides/windows-11-stl-3mf-thumbnails/">Windows 11 STL &amp; 3MF Guide</a>
+            <a class="btn btn--ghost" href="../../meshloupe.html">MeshLoupe User Guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../">3D &amp; Pro</a>
+        <a href="../../games/">Games</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="https://www.youtube.com/@SKStudiosApps" target="_blank" rel="noopener">YouTube</a>
+        <a href="../../meshloupe-privacy.html">MeshLoupe Privacy</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

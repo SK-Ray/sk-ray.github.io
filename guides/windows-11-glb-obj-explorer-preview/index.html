@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Preview GLB, GLTF, OBJ &amp; PLY 3D Models in Windows 11 File Explorer — S.K. Studios</title>
+  <meta name="description" content="Browse Kenney, KayKit, Blender, Unity, Unreal, and Godot .GLB, .GLTF, .OBJ (+.MTL), and vertex-colored .PLY 3D assets directly inside Windows 11 File Explorer with 4x MSAA thumbnails and a live 60 FPS Alt+P Preview Pane.">
+  <link rel="canonical" href="https://skstudiosllc.com/guides/windows-11-glb-obj-explorer-preview/">
+  <meta property="og:title" content="How to Preview GLB, GLTF, OBJ &amp; PLY 3D Models in Windows 11 File Explorer">
+  <meta property="og:description" content="Inspect PBR textures, wireframe topology, polycounts, and custom thumbnails for GLB, GLTF, OBJ &amp; PLY assets right inside Windows Explorer.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/guides/windows-11-glb-obj-explorer-preview/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/apps/meshloupe-s3.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Preview GLB, GLTF, OBJ &amp; PLY 3D Models in Windows 11 File Explorer">
+  <meta name="twitter:description" content="~615 KB native C++17 &amp; Direct3D 11 Windows 11 3D Viewer replacement for game developers and 3D artists.">
+  <meta name="twitter:image" content="https://skstudiosllc.com/assets/img/apps/meshloupe-s3.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I preview .GLB and .GLTF files in Windows 11 File Explorer without opening Blender?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MeshLoupe registers a native Direct3D 11 IThumbnailProvider and interactive Alt+P IPreviewHandler for .glb, .gltf, .obj, .ply, .stl, and .3mf files, rendering embedded PNG/JPEG PBR textures, vertex colors, wireframe overlays, and triangle/vertex counts directly inside File Explorer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will enabling .OBJ thumbnails conflict with Visual Studio C++ compiler .obj build folders?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. MeshLoupe inspects the first bytes of every .obj file and rejects binary COFF compiler object files (x64, x86, ARM64, and LTCG headers) in microseconds, so C++ build directories never trigger 3D mesh parsing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if a .GLB file uses Draco or Meshopt geometry compression?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instead of failing silently with a blank window, MeshLoupe displays a clear diagnostic notice in the Preview Pane indicating that the file uses KHR_draco_mesh_compression or EXT_meshopt_compression so you know to export an uncompressed preview copy."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../apps/">3D &amp; Pro</a>
+        <a href="../../games/">Games</a>
+        <a href="../" class="is-active">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section--pro">
+    <div class="container">
+      <article class="guide-article">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a> &rsaquo; <a href="../">Guides</a> &rsaquo; <span>Preview GLB, GLTF, OBJ &amp; PLY in Windows 11 Explorer</span>
+        </nav>
+
+        <div class="guide-meta">
+          <span class="badge badge--review">MeshLoupe &bull; Game Dev &amp; 3D Art</span>
+          <span>Updated Dec 2026 &bull; 4 min read</span>
+        </div>
+
+        <h1 style="margin:0 0 12px;font-size:clamp(1.8rem,3.4vw,2.55rem);line-height:1.15;">How to Preview GLB, GLTF, OBJ &amp; PLY 3D Models in Windows 11 File Explorer (3D Viewer Replacement)</h1>
+        <p style="font-size:1.08rem;color:var(--muted);">
+          Game developers and 3D artists working in Godot, Unity, Unreal, or Blender routinely manage thousands of <code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, and <code>.ply</code> assets across CC0 packs and project repositories. On Windows 11, those folders display blank icons by default &mdash; forcing you to drag files into Blender or an online viewer just to check textures, orientation, or triangle count.
+        </p>
+
+        <img class="guide-hero-img" src="../../assets/img/apps/meshloupe-s3.webp" data-lightbox="../../assets/img/apps/meshloupe-s3.webp" data-caption="MeshLoupe rendering textured multi-node GLB, multi-material OBJ+MTL, vertex-colored PLY, and CAD STL models" alt="MeshLoupe 4-format showcase rendering GLB, OBJ+MTL, PLY, and STL assets">
+
+        <h2>What Game Developers Need from an Explorer 3D Extension</h2>
+        <ul>
+          <li><strong>Full PBR BaseColor &amp; Multi-Node Support:</strong> Embedded and external PNG/JPEG textures, <code>KHR_texture_transform</code> UV tiling, <code>pbrSpecularGlossiness</code> fallback, vertex colors (<code>COLOR_0</code>), and hierarchical node transforms.</li>
+          <li><strong>Wireframe &amp; Clay Topology Checks (<code>W</code>):</strong> Press <code>W</code> right inside Explorer&apos;s <code>Alt+P</code> Preview Pane to cycle <code>Studio PBR</code> &rarr; <code>Sculpt Clay</code> &rarr; <code>Solid + Wireframe</code> &rarr; <code>Pure Wireframe</code> while reading exact <code>tris &bull; verts</code> polycounts.</li>
+          <li><strong>Safe Around C++ Visual Studio Repos:</strong> Because Windows shares the <code>.obj</code> extension between Wavefront 3D models and MSVC compiler intermediates, MeshLoupe detects and ignores binary COFF <code>.obj</code> files in microseconds.</li>
+          <li><strong>Zero Electron / Tray Bloat:</strong> Pure ~615&nbsp;KB C++17 + Direct3D 11 DLL loaded on demand by Windows Explorer.</li>
+        </ul>
+
+        <h2>Fast Asset-Browsing Workflow in File Explorer</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-card__num">Step 1</span>
+            <h3>Browse Asset Packs Visually in Large / Extra-Large Icons</h3>
+            <p>Switch any Kenney, KayKit, Quaternius, or project <code>assets/</code> directory to <strong>Large icons</strong> (<code>Ctrl+Shift+2</code>). MeshLoupe renders hardware-accelerated 4&times; MSAA thumbnails across <code>.glb</code>, <code>.gltf</code>, <code>.obj</code> (+ <code>.mtl</code>), <code>.ply</code>, <code>.stl</code>, and <code>.3mf</code>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 2</span>
+            <h3>Arrow-Key Through Assets with <code>Alt+P</code> Open</h3>
+            <p>Press <strong><code>Alt+P</code></strong> once in File Explorer, then use the Up/Down arrow keys in your file list to audit polycounts, dimensions (<code>m</code> / <code>units</code>), UVs, and wireframe topology at 60&nbsp;FPS without leaving Explorer.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Step 3</span>
+            <h3>Stamp Hero Angles on Off-Axis Props with <code>S</code></h3>
+            <p>If a character, weapon, or photogrammetry <code>.ply</code> scan faces away from the default camera, orbit to its front profile, pick your preferred backdrop (<code>B</code>), and press <strong><code>S</code></strong> to stamp that view as its permanent Explorer thumbnail.</p>
+          </div>
+        </div>
+
+        <img class="guide-hero-img" src="../../assets/img/apps/meshloupe-s4.webp" data-lightbox="../../assets/img/apps/meshloupe-s4.webp" data-caption="MeshLoupe PerMonitorV2 High-DPI Format Toggles &amp; Explorer Thumbnail Cache Cleaner" alt="MeshLoupe settings screen showing toggles for glb, gltf, stl, obj, ply, and 3mf">
+
+        <div class="guide-cta-box">
+          <div>
+            <h3>Get MeshLoupe for Windows 11 &amp; 10</h3>
+            <p>Built by game developers at S.K. Studios, LLC &mdash; ~615 KB native C++17 &amp; Direct3D 11, 100% offline, one-time purchase ($4.99 launch / $7.99 regular).</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn--primary" href="../../apps/meshloupe/">Explore MeshLoupe</a>
+            <a class="btn btn--ghost" href="../../meshloupe.html">Shortcuts &amp; Format Reference</a>
+            <a class="btn btn--ghost" href="../windows-11-stl-3mf-thumbnails/">STL &amp; Multi-Color 3MF Guide</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../../apps/">3D &amp; Pro</a>
+        <a href="../../apps/meshloupe/">MeshLoupe</a>
+        <a href="../">All Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../meshloupe-privacy.html">MeshLoupe Privacy</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
