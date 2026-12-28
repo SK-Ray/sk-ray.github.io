@@ -79,7 +79,7 @@
 
         <h2>2. 100% Local File &amp; GPU Processing</h2>
         <p>
-          MeshLoupe reads local 3D model files (<code>.glb</code>, <code>.gltf</code>, <code>.stl</code>, <code>.obj</code>, <code>.mtl</code>, <code>.ply</code>, and <code>.3mf</code>) strictly when Windows File Explorer requests a thumbnail (<code>IThumbnailProvider</code>) or interactive Preview Pane view (<code>IPreviewHandler</code>), or when you explicitly open or drop a file into the standalone <code>MeshLoupe.exe</code> window.
+          MeshLoupe reads local 3D model files (<code>.glb</code>, <code>.gltf</code>, <code>.stl</code>, <code>.obj</code>, <code>.mtl</code>, <code>.ply</code>, <code>.3mf</code>, and <code>.fpp</code>) strictly when Windows File Explorer requests a thumbnail (<code>IThumbnailProvider</code>) or interactive Preview Pane view (<code>IPreviewHandler</code>), or when you explicitly open, drop, or batch-colorize a folder inside the standalone <code>MeshLoupe.exe</code> window.
         </p>
         <p>
           When you use <strong>Save as Thumbnail</strong> (<code>S</code>), MeshLoupe stores your custom camera orientation and pre-rendered thumbnail bitmap locally on your PC under <code>%LOCALAPPDATA%\SKStudios\MeshLoupe\CustomViews</code>, and saves your enabled file-extension toggles under <code>HKEY_CURRENT_USER\Software\SKStudios\MeshLoupe</code>. None of this data ever leaves your computer.

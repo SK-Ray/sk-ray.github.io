@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaveLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC</title>
+  <meta name="description" content="Official support, keyboard &amp; mouse controls, arrow-key auto-audition, 5 visualization modes, 24-bit WAV clipboard slice export, and supported audio/MIDI formats (.WAV, .FLAC, .OGG, .MP3, .AIFF, .M4A, .MID) for WaveLoupe on Windows 10 &amp; 11.">
+  <link rel="canonical" href="https://skstudiosllc.com/waveloupe.html">
+  <meta property="og:title" content="WaveLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC">
+  <meta property="og:description" content="Arrow-key auto-audition Alt+P Preview Pane, waveform &amp; MIDI piano-roll Explorer thumbnails, spectrogram/RTA metering, and [C] Copy Slice to DAW workflow for WaveLoupe.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skstudiosllc.com/waveloupe.html">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/apps/waveloupe-s1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WaveLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC">
+  <meta name="twitter:description" content="Waveform &amp; MIDI piano-roll thumbnails, arrow-key auto-audition, spectrogram, and 24-bit WAV slice export in Windows 11 File Explorer.">
+  <meta name="twitter:image" content="https://skstudiosllc.com/assets/img/apps/waveloupe-s1.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which audio and MIDI file formats does WaveLoupe preview in Windows Explorer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WaveLoupe renders Direct3D 11 4x MSAA Explorer thumbnails and instant Alt+P interactive previews for .WAV (16/24/32-bit PCM & IEEE Float), .FLAC, .OGG / .OPUS, .MP3, .AIFF / .AIF, .M4A / .AAC, and .MID / .MIDI (2D Piano-Roll thumbnails plus built-in 16-channel polyphonic synth and GM Channel 10 drums with zero external SoundFonts)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does arrow-key auto-audition work inside Windows File Explorer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open any folder of audio samples or MIDI files in File Explorer, press Alt+P to enable the Preview Pane, and verify Auto-Play: ON in the WaveLoupe toolbar. Keyboard focus remains on File Explorer's file list, so tapping Up or Down arrows triggers <12 ms click-free playback as you step through samples."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I paste a trimmed audio or synthesized MIDI loop slice straight into my DAW?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Right-drag (or Shift + Left-drag) across any region of the waveform, spectrogram, or MIDI piano roll to set an [In .. Out] loop selection, then click Copy Slice (or press C). WaveLoupe exports a 24-bit stereo .wav onto the Windows Clipboard (CF_HDROP) so you can press Ctrl+V directly inside Reaper, Ableton Live, FL Studio, Premiere, DaVinci Resolve, Unity, or Godot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Windows 11 ask 'Preview anyway' on downloaded sample packs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows 11 attaches a Mark-of-the-Web (Zone.Identifier) tag to files extracted from browser-downloaded .zip sample packs. Right-click a downloaded .zip, choose Properties, check Unblock, and click OK before extracting—or run Get-ChildItem -Recurse \"C:\\Path\\To\\Samples\" | Unblock-File in PowerShell to unblock an extracted sample folder."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <style>
+    .guide-doc { max-width: 880px; margin: 0 auto; }
+    .guide-card-panel {
+      background: rgba(12, 20, 36, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    }
+    .guide-card-panel h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+    .guide-card-panel h2 {
+      margin: 30px 0 12px;
+      font-size: 1.2rem;
+      color: #67e8f9;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .guide-card-panel h3 { margin: 18px 0 6px; font-size: 1rem; color: #fff; }
+    .guide-card-panel p, .guide-card-panel li { color: #cbd5e1; }
+    .guide-card-panel a { color: #38bdf8; font-weight: 600; text-decoration: none; }
+    .guide-card-panel a:hover { text-decoration: underline; }
+    .guide-card-panel code {
+      background: rgba(34, 211, 238, 0.12);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+    }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+    .toc a {
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      color: #a5f3fc !important;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 12px; border: 1px solid var(--border); }
+    .guide-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; background: #0a1220; }
+    .guide-table th, .guide-table td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .guide-table th { background: rgba(34, 211, 238, 0.08); color: #67e8f9; font-weight: 700; }
+    .support-callout {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="./tv/">TV Utilities</a>
+        <a href="./apps/" class="is-active">3D &amp; Pro</a>
+        <a href="./games/">Games</a>
+        <a href="./guides/">Guides</a>
+        <a href="./press/">Press Kit</a>
+        <a href="./#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section--pro">
+    <div class="container guide-doc">
+      <div class="breadcrumbs">
+        <a href="./">Home</a>
+        <span>/</span>
+        <a href="./apps/">3D &amp; Pro Apps</a>
+        <span>/</span>
+        <a href="./apps/waveloupe/">WaveLoupe</a>
+        <span>/</span>
+        <span>Support &amp; User Guide</span>
+      </div>
+
+      <article class="guide-card-panel">
+        <span class="badge badge--cyan" style="margin-bottom:10px;">Official Support &amp; User Guide</span>
+        <h1>WaveLoupe &mdash; Windows Explorer Audio &amp; MIDI Guide</h1>
+        <p style="color:var(--muted);margin-top:0;">
+          Arrow-key auto-audition, 5 Direct3D 11 visualization modes, custom Explorer icon styles, 24-bit WAV clipboard slice export, and troubleshooting for <strong>WaveLoupe</strong> by <strong>S.K. Studios, LLC</strong>.
+        </p>
+
+        <div class="support-callout">
+          <strong>Need help or found an audio or MIDI file that won&apos;t decode?</strong><br>
+          Email <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a> with your Windows version (Windows 10 or Windows 11 build) and the file format (<code>.wav</code>, <code>.flac</code>, <code>.ogg</code>, <code>.mp3</code>, <code>.aiff</code>, <code>.m4a</code>, or <code>.mid</code>).<br>
+          <span style="display:block;margin-top:8px;font-size:0.9rem;"><strong>Step-by-Step Guide:</strong> <a href="./guides/windows-11-audio-waveform-midi-explorer-preview/">Windows 11 Audio Waveform &amp; MIDI Piano-Roll Explorer Guide &rarr;</a></span>
+        </div>
+
+        <div class="toc">
+          <a href="#quickstart">1. Quick Start in Explorer</a>
+          <a href="#controls">2. Controls &amp; Shortcuts</a>
+          <a href="#formats">3. Supported Audio &amp; MIDI Formats</a>
+          <a href="#settings">4. Icon Styles &amp; Format Toggles</a>
+          <a href="#troubleshooting">5. Troubleshooting</a>
+          <a href="#privacy">System Requirements &amp; Privacy</a>
+        </div>
+
+        <h2 id="quickstart">1. Quick Start in Windows File Explorer</h2>
+        <ol>
+          <li><strong>View Waveform &amp; Piano-Roll Thumbnails:</strong> Open any sample pack or game-audio folder in File Explorer and switch View to <strong>Medium icons</strong>, <strong>Large icons</strong>, or <strong>Extra large icons</strong> (<code>Ctrl+Shift+2</code>) to see color-coded waveforms, <code>0.0 dBFS CLIP</code> warning badges, duration/BPM pills, and 2D MIDI piano rolls.</li>
+          <li><strong>Arrow-Key Auto-Audition (<code>Alt+P</code>):</strong> Press <strong><code>Alt+P</code></strong> inside File Explorer to open the Preview Pane. With <strong><code>Auto-Play: ON</code></strong> active, keyboard focus stays on File Explorer&apos;s file list so tapping <code>Up / Down</code> auditions samples in under <code>12 ms</code>.</li>
+          <li><strong>Sweep &amp; Copy a 24-Bit Slice to Your DAW (<code>C</code>):</strong> Right-drag (or <code>Shift</code> + Left-drag) across any drum break, SFX, or MIDI phrase to set an <code>[In .. Out]</code> loop, then click <strong>Copy Slice</strong> (or press <code>C</code>) and press <code>Ctrl+V</code> directly inside Reaper, Ableton, FL Studio, Premiere, DaVinci Resolve, Unity, or Godot.</li>
+        </ol>
+
+        <h2 id="controls">2. Interactive Controls (Preview Pane &amp; Standalone Studio)</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Input / Button</th>
+                <th>Shortcut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Left-Click / Drag on Plot</strong></td>
+                <td><code>Left / Right</code></td>
+                <td>Scrub playhead instantaneously across audio or synthesized MIDI</td>
+              </tr>
+              <tr>
+                <td><strong><code>Play / Pause</code></strong></td>
+                <td><code>Space</code></td>
+                <td>Toggle playback (restarts from selection start or <code>0:00</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Right-Drag</strong></td>
+                <td><code>Shift</code> + Left-Drag</td>
+                <td>Sweep an <code>[In .. Out]</code> loop / slice selection (Double-click to clear)</td>
+              </tr>
+              <tr>
+                <td><strong>Mouse Scroll Wheel</strong></td>
+                <td><code>R</code> to Reset</td>
+                <td>Zoom up to <code>64&times;</code> around cursor (Middle-drag to pan zoomed view)</td>
+              </tr>
+              <tr>
+                <td><strong><code>Auto-Play: ON / OFF</code></strong></td>
+                <td><code>A</code></td>
+                <td>Automatically start click-free playback whenever a file is selected in Explorer</td>
+              </tr>
+              <tr>
+                <td><strong><code>Loop: ON / OFF</code></strong></td>
+                <td><code>L</code></td>
+                <td>Gaplessly loop the active <code>[In .. Out]</code> slice (or entire file)</td>
+              </tr>
+              <tr>
+                <td><strong><code>View</code> (5 Modes)</strong></td>
+                <td><code>V</code></td>
+                <td>Cycle <code>Wave / Piano Roll</code> &rarr; <code>Pill Bars</code> &rarr; <code>Log Spectrogram</code> &rarr; <code>Wave+Spec Split</code> &rarr; <code>48-Band RTA + Stereo M/S Vectorscope</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>Copy Slice</code></strong></td>
+                <td><code>C</code> or <code>Ctrl+C</code></td>
+                <td>Export active slice (or full file / synthesized MIDI) as 24-bit stereo <code>.wav</code> onto Windows Clipboard (<code>CF_HDROP</code>)</td>
+              </tr>
+              <tr>
+                <td><strong><code>Save WAV...</code></strong> <em>(Standalone)</em></td>
+                <td><code>Ctrl+S</code></td>
+                <td>Save active slice or synthesized MIDI to disk as 24-bit stereo <code>.wav</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>Pin Icon</code> / <code>Reset Icon</code></strong></td>
+                <td><code>P</code></td>
+                <td>Stamp the current zoomed view &amp; visualization mode as this file&apos;s Explorer thumbnail</td>
+              </tr>
+              <tr>
+                <td><strong><code>Theme</code></strong></td>
+                <td><code>B</code></td>
+                <td>Cycle <code>Dark Studio</code> &rarr; <code>Midnight</code> &rarr; <code>Slate</code> &rarr; <code>Light Studio</code></td>
+              </tr>
+              <tr>
+                <td><strong><code>Icons &amp; Formats</code></strong> <em>(Standalone)</em></td>
+                <td><code>F2</code> or <code>,</code></td>
+                <td>Choose global Explorer icon style (<code>Waveform</code>, <code>Pill Bars</code>, <code>Spectrogram</code>, <code>Wave+Spec</code>), Smart Tail Trim, and per-format toggles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="formats">3. Supported Audio &amp; MIDI Formats</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Extensions</th>
+                <th>Supported Features &amp; Metering</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>WAV</strong></td>
+                <td><code>.wav</code></td>
+                <td>8/16/24/32-bit PCM &amp; 32/64-bit IEEE Float, Broadcast BWF/RF64 chunks, peak dBFS / RMS / True-Clip <code>0.0 dBFS</code> detector, BPM &amp; fundamental pitch/key estimate.</td>
+              </tr>
+              <tr>
+                <td><strong>FLAC</strong></td>
+                <td><code>.flac</code></td>
+                <td>Lossless 16/24-bit stereo &amp; mono studio stems via built-in Windows Media Foundation + native header inspection.</td>
+              </tr>
+              <tr>
+                <td><strong>OGG Vorbis / Opus</strong></td>
+                <td><code>.ogg</code>, <code>.opus</code></td>
+                <td>Built-in native <code>stb_vorbis</code> decoder (works even on clean Windows installations without extra codec packs) for Unity, Godot, and Unreal game-audio SFX banks.</td>
+              </tr>
+              <tr>
+                <td><strong>MP3 &amp; AAC / M4A</strong></td>
+                <td><code>.mp3</code>, <code>.m4a</code>, <code>.aac</code></td>
+                <td>Fast hardware-assisted Media Foundation decoding for podcasts, voice memos, reference tracks, and mobile stems.</td>
+              </tr>
+              <tr>
+                <td><strong>AIFF</strong></td>
+                <td><code>.aiff</code>, <code>.aif</code></td>
+                <td>Big-endian 8/16/24/32-bit Apple/Logic studio PCM &amp; <code>sowt</code>/<code>fl32</code> stems with IEEE 80-bit extended sample-rate decoding.</td>
+              </tr>
+              <tr>
+                <td><strong>MIDI</strong></td>
+                <td><code>.mid</code>, <code>.midi</code></td>
+                <td>Format 0 &amp; Format 1 multi-track tempo maps, color-coded 2D Piano-Roll thumbnails, and built-in 16-channel polyphonic studio synthesizer + GM Channel 10 drum kit (zero SoundFonts required).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="settings">4. Global Icon Styles, Smart Tail Trim &amp; Format Toggles</h2>
+        <ul>
+          <li><strong>4 Global Explorer Icon Styles:</strong> Open <strong>WaveLoupe</strong> and press <strong><code>F2</code></strong> (<code>Icons &amp; Formats</code>) to switch all Explorer thumbnails between <strong>Waveform</strong>, <strong>Pill Bars</strong>, <strong>Log Spectrogram</strong>, or <strong>Wave + Spectrogram Split</strong>, and toggle <strong>Smart One-Shot Tail Trim</strong> (so punchy drums with long quiet tails fill the icon cleanly).</li>
+          <li><strong>Toggle Extensions Individually:</strong> Enable or disable <code>.wav</code>, <code>.flac</code>, <code>.ogg</code>, <code>.mp3</code>, <code>.aiff</code>, <code>.m4a</code>, and <code>.mid</code> with one click, and click <strong>Clear Thumbnail Cache / Refresh Explorer</strong> to rebuild visible folder icons immediately.</li>
+        </ul>
+
+        <h2 id="troubleshooting">5. Quick Troubleshooting</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Cause</th>
+                <th>Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Windows 11 Preview Pane asks &ldquo;The file you are attempting to preview could harm your computer&rdquo;</strong></td>
+                <td>Sample pack was extracted from a browser-downloaded <code>.zip</code> with Windows&apos; Mark-of-the-Web (<code>Zone.Identifier</code>) tag</td>
+                <td>Right-click downloaded <code>.zip</code> packs &rarr; <strong>Properties</strong> &rarr; check <strong>Unblock</strong> &rarr; <strong>OK</strong> before extracting, or run in PowerShell:<br><code>Get-ChildItem -Recurse &quot;C:\Path\To\Samples&quot; | Unblock-File</code></td>
+              </tr>
+              <tr>
+                <td><strong>Explorer still shows generic music-note icons</strong></td>
+                <td>Explorer view is in <em>Details</em>/<em>List</em> mode or Windows cached old icons</td>
+                <td>Switch Explorer to <strong>Large icons</strong> (<code>Ctrl+Shift+2</code>) and click <strong>Clear Thumbnail Cache / Refresh Explorer</strong> inside WaveLoupe (<code>F2</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Selecting a sample doesn&apos;t play audio automatically</strong></td>
+                <td><code>Auto-Play</code> is toggled off in the Preview Pane toolbar</td>
+                <td>Click <strong><code>Auto-Play: OFF</code></strong> (or press <code>A</code>) in the Preview Pane toolbar so it reads <strong><code>Auto-Play: ON</code></strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="privacy">System Requirements &amp; 100% Offline Privacy</h2>
+        <ul>
+          <li><strong>OS &amp; Hardware:</strong> 64-bit <strong>Windows 10 (version 2004 / build 19041+)</strong> or <strong>Windows 11</strong> with Direct3D 11 (automatic WARP fallback included) and standard Windows audio output.</li>
+          <li><strong>Zero Cloud &amp; Zero Telemetry:</strong> WaveLoupe processes all audio and MIDI 100% locally on your PC. Read the <a href="./waveloupe-privacy.html">WaveLoupe Privacy Policy</a> or return to the <a href="./apps/waveloupe/">WaveLoupe Product Page</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./tv/">TV Utilities</a>
+        <a href="./apps/">3D &amp; Pro</a>
+        <a href="./apps/waveloupe/">WaveLoupe</a>
+        <a href="./games/">Games</a>
+        <a href="./guides/">Guides</a>
+        <a href="./press/">Press Kit</a>
+        <a href="./waveloupe-privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/qr.js"></script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

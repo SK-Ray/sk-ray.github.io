@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MeshLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC</title>
-  <meta name="description" content="Official support, keyboard &amp; mouse controls, supported 3D formats (.STL, Bambu/OrcaSlicer .3MF, .GLB, .GLTF, .OBJ, .PLY), and Explorer thumbnail troubleshooting for MeshLoupe on Windows 10 &amp; 11.">
+  <meta name="description" content="Official support, keyboard &amp; mouse controls, supported 3D formats (.STL, Bambu/OrcaSlicer .3MF, FlashPrint .FPP, .GLB, .GLTF, .OBJ, .PLY), and Explorer thumbnail troubleshooting for MeshLoupe on Windows 10 &amp; 11.">
   <link rel="canonical" href="https://skstudiosllc.com/meshloupe.html">
   <meta property="og:title" content="MeshLoupe — Support, Controls &amp; User Guide | S.K. Studios, LLC">
   <meta property="og:description" content="Interactive Alt+P Preview Pane controls, [S] Save as Thumbnail workflow, per-format toggles, and Windows Explorer troubleshooting for MeshLoupe.">
@@ -25,7 +25,7 @@
         "name": "Which 3D file formats does MeshLoupe preview in Windows Explorer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MeshLoupe renders Direct3D 11 4x MSAA Explorer thumbnails and interactive Alt+P 3D previews for .STL (binary and ASCII), .3MF (including Bambu Studio, OrcaSlicer, and PrusaSlicer multi-object and painted multi-color files), .GLB, .GLTF (with embedded or external PNG/JPEG textures), .OBJ (with companion .MTL materials), and .PLY (ASCII and binary with vertex colors)."
+          "text": "MeshLoupe renders Direct3D 11 4x MSAA Explorer thumbnails and interactive Alt+P 3D previews for .STL (binary and ASCII), .3MF (including Bambu Studio, OrcaSlicer, and PrusaSlicer multi-object and painted multi-color files), .FPP (FlashForge FlashPrint 4/5 3D print projects), .GLB, .GLTF (with embedded or external PNG/JPEG textures), .OBJ (with companion .MTL materials), and .PLY (ASCII and binary with vertex colors)."
         }
       },
       {
@@ -41,12 +41,20 @@
         "name": "Can I keep Windows' stock .3MF handler or disable specific file extensions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Launch MeshLoupe and click Settings / Formats (or press F2). You can toggle .glb, .gltf, .stl, .obj, .ply, and .3mf individually with one click, and click Clear Thumbnail Cache / Refresh Explorer anytime."
+          "text": "Yes. Launch MeshLoupe and click Settings / Formats (or press F2). You can toggle .glb, .gltf, .stl, .obj, .ply, .3mf, and .fpp individually with one click, and click Clear Thumbnail Cache / Refresh Explorer anytime."
         }
       },
       {
         "@type": "Question",
-        "name": "Does MeshLoupe upload my 3D files to the cloud or run background processes?",
+        "name": "Why does Windows 11 say 'The file you are attempting to preview could harm your computer' on downloaded 3D models?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows 11 attaches a Mark-of-the-Web (Zone.Identifier) tag to files extracted from browser-downloaded .zip packs and shows a Preview anyway prompt before loading any preview handler. Right-click a downloaded .zip, choose Properties, check Unblock, and click OK before extracting—or run Get-ChildItem -Recurse \"C:\\Path\\To\\Pack\" | Unblock-File in PowerShell to unblock an already-extracted asset folder."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does MeshLoupe upload my 3D files to the cloud or run heavy background services?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. MeshLoupe is a ~615 KB pure native C++17 and Direct3D 11 Windows Shell Extension that runs 100% offline on your local GPU only when Explorer requests a thumbnail or preview. There are no background tray daemons, no cloud uploads, no analytics, and no subscriptions."
@@ -281,14 +289,19 @@
                 <td>Y-up &bull; <code>units</code></td>
                 <td>ASCII, Binary Little-Endian, and Binary Big-Endian Stanford Polygon meshes with per-vertex and per-face RGB/RGBA colors.</td>
               </tr>
+              <tr>
+                <td><strong><code>.FPP</code></strong></td>
+                <td>Z-up &bull; <code>mm</code></td>
+                <td><strong>FlashForge FlashPrint 4/5</strong> 3D print project files with multi-object 4&times;4 build-plate transforms, dual-extruder filament colors, and exact millimeter dimensions (preserves double-click open in FlashPrint).</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
         <h2 id="settings">4. Per-Format Toggles &amp; Clearing the Windows Thumbnail Cache</h2>
         <ul>
-          <li><strong>Toggle Extensions Live:</strong> Open <strong>MeshLoupe</strong> from the Start Menu and click <strong>Settings / Formats</strong> (<code>F2</code>). Click any row (<code>.glb</code>, <code>.gltf</code>, <code>.stl</code>, <code>.obj</code>, <code>.ply</code>, <code>.3mf</code>) to enable or disable MeshLoupe for that format.</li>
-          <li><strong>Restoring Stock Windows <code>.3MF</code>:</strong> Toggling <code>.3mf</code> to <strong>OFF</strong> cleanly restores Windows&apos; built-in static 3MF handler without affecting your other 5 formats.</li>
+          <li><strong>Toggle Extensions Live:</strong> Open <strong>MeshLoupe</strong> from the Start Menu and click <strong>Settings / Formats</strong> (<code>F2</code>). Click any row (<code>.glb</code>, <code>.gltf</code>, <code>.stl</code>, <code>.obj</code>, <code>.ply</code>, <code>.3mf</code>, <code>.fpp</code>) to enable or disable MeshLoupe for that format, or click <strong>Colorize Folder (.OBJ / .GLTF)...</strong> to stamp full-color thumbnails for multi-file asset packs.</li>
+          <li><strong>Restoring Stock <code>.3MF</code> or FlashPrint <code>.FPP</code>:</strong> Toggling <code>.3mf</code> or <code>.fpp</code> to <strong>OFF</strong> cleanly restores Windows&apos; built-in 3MF handler or FlashPrint&apos;s static 2D icon without affecting your other formats.</li>
           <li><strong>Refresh Cached Icons:</strong> If Windows Explorer is still displaying old generic file icons after installation, click <strong>Clear Thumbnail Cache / Refresh Explorer</strong> inside Settings.</li>
         </ul>
 
@@ -307,6 +320,11 @@
                 <td><strong>Explorer shows generic icons instead of thumbnails</strong></td>
                 <td>Explorer view is set to <em>Details</em>/<em>List</em>, or <em>Always show icons, never thumbnails</em> is enabled in Folder Options</td>
                 <td>Switch Explorer to <strong>Large icons</strong>, open Explorer <em>Options &gt; View</em>, uncheck <strong>Always show icons, never thumbnails</strong>, and click <strong>Clear Thumbnail Cache</strong> in MeshLoupe Settings.</td>
+              </tr>
+              <tr>
+                <td><strong>Windows 11 Preview Pane says &ldquo;The file you are attempting to preview could harm your computer&rdquo;</strong></td>
+                <td>File was extracted from a browser-downloaded <code>.zip</code> and carries Windows&apos; Mark-of-the-Web (<code>Zone.Identifier</code>) security tag</td>
+                <td>Right-click downloaded <code>.zip</code> archives &rarr; <strong>Properties</strong> &rarr; check <strong>Unblock</strong> &rarr; <strong>OK</strong> before extracting, or unblock an extracted pack in PowerShell with:<br><code>Get-ChildItem -Recurse &quot;C:\Path\To\Folder&quot; | Unblock-File</code></td>
               </tr>
               <tr>
                 <td><strong>Preview Pane says &ldquo;Sliced G-code 3MF archive&rdquo;</strong></td>

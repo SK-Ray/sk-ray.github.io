@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaveLoupe — Windows 11 &amp; 10 Explorer Audio Waveforms, MIDI Piano-Roll &amp; Auto-Audition | S.K. Studios, LLC</title>
+  <meta name="description" content="Instant Direct3D 11 4x MSAA audio waveform &amp; MIDI piano-roll Explorer thumbnails, <12 ms arrow-key auto-audition Alt+P Preview Pane, spectrogram/RTA metering, and 24-bit WAV clipboard slice export for WAV, FLAC, OGG, MP3, AIFF, M4A, and MID on Windows 10 &amp; 11.">
+  <link rel="canonical" href="https://skstudiosllc.com/apps/waveloupe/">
+  <meta property="og:title" content="WaveLoupe — Windows Explorer Audio Waveforms, MIDI Piano-Roll &amp; Auto-Audition">
+  <meta property="og:description" content="~580 KB native C++17 &amp; Direct3D 11 Windows Explorer extension for WAV, FLAC, OGG, MP3, AIFF, M4A &amp; MIDI. Arrow-key auto-audition, spectrogram &amp; 24-bit slice copy to DAW.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skstudiosllc.com/apps/waveloupe/">
+  <meta property="og:image" content="https://skstudiosllc.com/assets/img/apps/waveloupe-s1.webp">
+  <meta property="og:image:alt" content="WaveLoupe interactive waveform and log-frequency spectrogram preview pane with loudness, BPM, and Copy Slice toolbar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WaveLoupe — Windows Explorer Audio Waveforms, MIDI Piano-Roll &amp; Auto-Audition">
+  <meta name="twitter:description" content="~580 KB native C++17 &amp; Direct3D 11 Windows Explorer extension for WAV, FLAC, OGG, MP3, AIFF, M4A &amp; MIDI.">
+  <meta name="twitter:image" content="https://skstudiosllc.com/assets/img/apps/waveloupe-s1.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WaveLoupe",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10 (64-bit, 2004+), Windows 11 (64-bit)",
+    "url": "https://skstudiosllc.com/apps/waveloupe/",
+    "image": "https://skstudiosllc.com/assets/img/apps/waveloupe-icon.webp",
+    "screenshot": "https://skstudiosllc.com/assets/img/apps/waveloupe-s1.webp",
+    "description": "Ultra-fast ~580 KB native C++17 and Direct3D 11 Windows File Explorer Shell Extension providing 4x MSAA audio waveform, spectrogram, and 2D MIDI piano-roll thumbnails, <12 ms arrow-key auto-audition inside Explorer's Alt+P Preview Pane, built-in 16-channel MIDI synth, 48-band RTA + M/S vectorscope, and 24-bit WAV clipboard slice export across WAV, FLAC, OGG/OPUS, MP3, AIFF, M4A/AAC, and MID.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "S.K. Studios, LLC",
+      "url": "https://skstudiosllc.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "7.99",
+      "priceCurrency": "USD",
+      "name": "One-Time Purchase ($4.99 Launch Special / $7.99 Standard — Zero Subscriptions)"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <style>
+    .desktop-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .desktop-shot {
+      background: #080e1a;
+      border: 1px solid var(--border-bright);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .desktop-shot:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+    }
+    .desktop-shot img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .desktop-shot__cap {
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    @media (max-width: 780px) {
+      .desktop-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">SK</span>
+        <span>S.K. Studios, LLC</span>
+      </a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" data-nav-links>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../" class="is-active">3D &amp; Pro</a>
+        <a href="../../games/">Games</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../#support" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="store-launch" class="section section--pro" style="padding:54px 0 48px;">
+      <div class="container">
+        <div class="breadcrumbs" style="margin-bottom:18px;">
+          <a href="../../">Home</a>
+          <span>/</span>
+          <a href="../">3D &amp; Pro Apps</a>
+          <span>/</span>
+          <span>WaveLoupe</span>
+        </div>
+
+        <div class="hero-grid" style="align-items:start;">
+          <div>
+            <div class="app-card__top" style="margin-bottom:14px;">
+              <img class="app-icon" style="width:68px;height:68px;border-radius:16px;" src="../../assets/img/apps/waveloupe-icon.webp" alt="WaveLoupe app icon">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;">Windows 11 &amp; 10 Audio &amp; MIDI File Explorer Shell Extension</span>
+                <h1 style="margin:0;font-size:clamp(1.95rem,3.6vw,2.75rem);line-height:1.12;letter-spacing:-0.025em;">WaveLoupe</h1>
+              </div>
+            </div>
+
+            <div class="app-meta" style="margin-bottom:14px;">
+              <span class="badge badge--review">Coming Soon &bull; Microsoft Store</span>
+              <span class="badge badge--cyan">Windows 11 &amp; 10 (64-bit)</span>
+              <span class="badge badge--mint">$4.99 Launch &bull; $7.99 One-Time</span>
+            </div>
+
+            <p class="hero-lead" style="margin-bottom:16px;font-size:1.04rem;">
+              Turn Windows File Explorer (<code>Win+E</code>) into an instant audio sample &amp; MIDI audition studio: <strong>Direct3D 11 4&times; MSAA waveform, spectrogram &amp; 2D MIDI piano-roll thumbnails</strong>, <code>&lt;12&nbsp;ms</code> <strong>arrow-key auto-audition inside <code>Alt+P</code></strong>, built-in 16-channel MIDI synth, and 1-key <strong><code>[C] Copy Slice</code></strong> 24-bit WAV paste straight into your DAW or game engine &mdash; in ~580&nbsp;KB of pure native C++17.
+            </p>
+
+            <div class="pro-chips" aria-label="Key capabilities">
+              <span class="pro-chip">Waveform &amp; MIDI Piano-Roll Icons</span>
+              <span class="pro-chip pro-chip--mint">&lt;12 ms Arrow-Key Auto-Audition</span>
+              <span class="pro-chip pro-chip--mint">[C] Copy 24-Bit WAV Slice to DAW</span>
+              <span class="pro-chip">Log Spectrogram + RTA &amp; M/S Phase</span>
+              <span class="pro-chip">0.0 dBFS CLIP Badge &bull; BPM &amp; Pitch</span>
+              <span class="pro-chip">~580 KB C++17 &bull; Zero Electron</span>
+            </div>
+
+            <div class="hero-actions" style="margin-top:22px;margin-bottom:0;">
+              <a class="btn btn--primary" href="../../waveloupe.html">User Guide &amp; Controls</a>
+              <a class="btn btn--ghost" href="../../guides/windows-11-audio-waveform-midi-explorer-preview/">Windows 11 Audio &amp; MIDI Guide</a>
+              <a class="btn btn--ghost" href="../meshloupe/">Sister App: MeshLoupe 3D</a>
+              <a class="btn btn--ghost" href="../../waveloupe-privacy.html">Privacy Policy</a>
+            </div>
+            <p style="margin:14px 0 0;font-size:0.86rem;color:var(--muted);line-height:1.5;">
+              <strong style="color:#a5f3fc;">Microsoft Store Release:</strong> Launching on the Microsoft Store for Windows 10 (version 2004+) &amp; Windows 11 x64 at a <strong>$4.99 14-day launch special</strong> ($7.99 regular one-time purchase — zero recurring fees, 100% offline execution).
+            </p>
+          </div>
+
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/waveloupe-s1.webp" data-caption="WaveLoupe — Live Alt+P Waveform + Log-Frequency Spectrogram Split with [In .. Out] loop selection and 24-bit Copy Slice">
+            <img src="../../assets/img/apps/waveloupe-s1.webp" alt="WaveLoupe interactive waveform and spectrogram split preview pane in Windows">
+            <div class="desktop-shot__cap">Live <code>Alt+P</code> Auto-Audition &bull; Log Spectrogram &bull; <code>[C] Copy Slice</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Desktop Screenshot Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge--cyan" style="margin-bottom:8px;">Visual Walkthrough</span>
+            <h2>Built for Music Producers, Sound Designers &amp; Game Devs</h2>
+            <p>Click any screenshot to inspect full resolution. Every waveform, FFT spectrogram, and MIDI voice renders locally on your PC.</p>
+          </div>
+        </div>
+
+        <div class="desktop-gallery">
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/waveloupe-s1.webp" data-caption="1. Wave + Log Spectrogram Split — Scrub, zoom 64x, sweep [In .. Out] loop regions, and copy 24-bit WAV slices straight to your clipboard">
+            <img src="../../assets/img/apps/waveloupe-s1.webp" alt="WaveLoupe waveform and interpolated log-frequency spectrogram split view">
+            <div class="desktop-shot__cap">1. 60 FPS Wave + Log Spectrogram (<code>32 Hz &ndash; 18.5 kHz</code>) &amp; Slice Loop</div>
+          </div>
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/waveloupe-s2.webp" data-caption="2. Zero-SoundFont 16-Channel MIDI Piano-Roll &amp; Synth — Instant .MID thumbnails, multi-track note preview, and WAV slice export">
+            <img src="../../assets/img/apps/waveloupe-s2.webp" alt="WaveLoupe multi-channel 2D MIDI piano-roll preview and built-in polyphonic synthesizer">
+            <div class="desktop-shot__cap">2. 2D <code>.MID</code> Piano-Roll + Built-In 16-Ch Synth &amp; GM Drums</div>
+          </div>
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/waveloupe-s3.webp" data-caption="3. All 7 Audio &amp; MIDI Formats in Explorer — WAV (with CLIP badge), FLAC, OGG, MP3, AIFF, M4A, and MIDI piano-roll icons">
+            <img src="../../assets/img/apps/waveloupe-s3.webp" alt="WaveLoupe 14-file showcase grid across WAV FLAC OGG MP3 AIFF M4A and MIDI">
+            <div class="desktop-shot__cap">3. <code>.WAV</code>, <code>.FLAC</code>, <code>.OGG</code>, <code>.MP3</code>, <code>.AIFF</code>, <code>.M4A</code> &amp; <code>.MID</code> Icons</div>
+          </div>
+          <div class="desktop-shot" data-lightbox="../../assets/img/apps/waveloupe-s4.webp" data-caption="4. Global Explorer Icon Styles &amp; Format Toggles — Switch between Waveform, Pill Bars, Spectrogram, or Wave+Spec icons in 1 click">
+            <img src="../../assets/img/apps/waveloupe-s4.webp" alt="WaveLoupe Icons and Formats High-DPI settings screen">
+            <div class="desktop-shot__cap">4. 4 Global Explorer Icon Styles, Smart Tail Trim &amp; Format Manager</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Feature Matrix -->
+    <section class="section section--elev">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge--mint" style="margin-bottom:8px;">Why WaveLoupe</span>
+            <h2>Audition &amp; Chop Samples Before Your DAW Even Boots</h2>
+            <p>No 400&nbsp;MB Electron wrapper, no mandatory SQLite library scan, and no cloud login &mdash; just native Windows Explorer supercharged.</p>
+          </div>
+        </div>
+
+        <div class="pro-feature-grid">
+          <article class="pro-feature-card">
+            <h3>1. Smart Explorer Icons + <code>CLIP</code> QA</h3>
+            <ul>
+              <li><strong>7 Audio &amp; MIDI Formats:</strong> Hardware-rendered 4&times; MSAA icons for <code>.wav</code>, <code>.flac</code>, <code>.ogg</code>/<code>.opus</code>, <code>.mp3</code>, <code>.aiff</code>, <code>.m4a</code>/<code>.aac</code>, and multi-channel <code>.mid</code> piano rolls.</li>
+              <li><strong>Instant Visual Triage:</strong> Top-left format pill, bottom-left duration/BPM pill clear of Windows overlay badges, <strong>Smart One-Shot Tail Framing</strong>, and red <code>0.0 dBFS CLIP</code> warning badges.</li>
+              <li><strong>4 Global Icon Styles + <code>[P] Pin Icon</code>:</strong> Render Explorer icons as <code>Waveform</code>, <code>Pill Bars</code>, <code>Spectrogram</code>, or <code>Wave+Spec</code>, or pin custom zoomed views per file.</li>
+            </ul>
+          </article>
+
+          <article class="pro-feature-card">
+            <h3>2. <code>&lt;12 ms</code> Arrow-Key Auto-Audition</h3>
+            <ul>
+              <li><strong>Zero Focus Stealing:</strong> Keep keyboard focus on File Explorer&apos;s file list with <code>Alt+P</code> open and step rapidly through hundreds of kicks, snares, Foley takes, or MIDI riffs using <code>Up / Down</code>.</li>
+              <li><strong>5 Studio Views (<code>V</code>):</strong> Cycle <code>Wave / Piano Roll</code>, <code>Pill Bars</code>, <code>384&times;160 Log Spectrogram</code>, <code>Split</code>, and <code>48-Band Live RTA + Stereo M/S Vectorscope &amp; Phase Meter</code> at 60&nbsp;FPS.</li>
+              <li><strong>Zero-SoundFont MIDI Synth:</strong> Audition and scrub <code>.mid</code> files instantaneously with a built-in 16-channel polyphonic synth and GM drum kit.</li>
+            </ul>
+          </article>
+
+          <article class="pro-feature-card">
+            <h3>3. <code>[C] Copy Slice</code> Straight to Any DAW</h3>
+            <ul>
+              <li><strong>1-Key 24-Bit WAV Clipboard Export:</strong> Right-drag an <code>[In .. Out]</code> loop region (even on a synthesized <code>.mid</code> phrase!), press <strong><code>C</code></strong>, and hit <code>Ctrl+V</code> straight onto a track in Reaper, Ableton Live, FL Studio, Premiere, DaVinci Resolve, Unity, or Godot.</li>
+              <li><strong>Crash-Isolated Native C++17:</strong> Dual C++ and Win32 SEH COM boundaries ensure corrupt or truncated files never crash <code>explorer.exe</code>.</li>
+              <li><strong>100% Offline &amp; Private:</strong> Zero background tray daemons, zero telemetry, and a single one-time purchase.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-strip">
+          <div>
+            <h3>Keyboard Shortcuts, Format Matrix &amp; Windows 11 Tips</h3>
+            <p>Read the full controls reference and learn how to one-line unblock downloaded <code>.zip</code> sample packs on Windows 11.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn--primary" href="../../waveloupe.html">Open User Guide &amp; Support</a>
+            <a class="btn btn--ghost" href="../../guides/windows-11-audio-waveform-midi-explorer-preview/">Windows 11 Audio &amp; MIDI Guide</a>
+            <a class="btn btn--ghost" href="../../waveloupe-privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 S.K. Studios, LLC &bull; <a href="mailto:support@skstudiosllc.com">support@skstudiosllc.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../tv/">TV Utilities</a>
+        <a href="../">3D &amp; Pro</a>
+        <a href="../meshloupe/">MeshLoupe</a>
+        <a href="../../games/">Games</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../press/">Press Kit</a>
+        <a href="../../waveloupe-privacy.html">WaveLoupe Privacy</a>
+        <a href="../../#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/qr.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
