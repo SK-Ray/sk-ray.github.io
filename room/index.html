@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mix It · Join TV &amp; Friends Room | S.K. Studios, LLC</title>
+<meta name="description" content="Join a Mix It TV or Party Room from any phone, tablet, or browser using your 4-character Room Code — zero accounts, zero ads, zero install.">
+<style>
+:root{--ink:#2b2937;--sub:#5d5a6b;--cream:#fffdf8;--bg:#d8e6ee;--gold:#ffd166;--ac:#2663b8;--green:#1f844c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;min-height:100dvh;background:linear-gradient(180deg,#cfe0ea 0%,#e6eff4 100%);color:var(--ink);font:600 16px/1.35 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+.brand{font-weight:800;font-size:1.08rem;color:#353148;margin:2px 0 12px}
+.brand a{color:inherit;text-decoration:none}
+.card{width:min(540px,100%);background:var(--cream);border-radius:24px;padding:20px 18px;box-shadow:0 12px 30px rgba(43,41,55,.15);border:2px solid #fff}
+h1{margin:0 0 4px;font-size:1.5rem;text-align:center}
+.sub{margin:0 0 14px;text-align:center;color:var(--sub);font-size:.93rem}
+.code-in{width:100%;padding:13px 14px;border-radius:14px;border:2px solid #bccad6;font:800 1.6rem/1 inherit;text-align:center;letter-spacing:.28em;text-transform:uppercase;margin-bottom:10px;background:#f7fafc;color:var(--ink);user-select:text}
+.nick-in{width:100%;padding:12px 14px;border-radius:14px;border:2px solid #c5d1db;font:600 1.05rem inherit;margin-bottom:12px;color:var(--ink);user-select:text}
+.banner{padding:11px 14px;border-radius:15px;text-align:center;font-weight:700;margin-bottom:12px;background:#eef3f7;color:#334155}
+.banner.turn{background:var(--gold);color:#3d2600;box-shadow:0 0 0 3px rgba(240,168,24,.32)}
+.err{background:#fee2e2;color:#991b1b;padding:10px 12px;border-radius:12px;text-align:center;font-size:.92rem;margin-bottom:10px}
+button,.btn-link{font:700 1rem inherit;border:2px solid rgba(43,41,55,.18);border-radius:15px;padding:12px 14px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(43,41,55,.14);transition:transform .08s;text-decoration:none;display:inline-block;text-align:center}
+button:active,.btn-link:active{transform:translateY(2px)}
+button.pri,.btn-link.pri{background:var(--ac);color:#fff;width:100%;padding:14px;font-size:1.06rem;border-color:rgba(255,255,255,.25)}
+button:disabled{opacity:.42;pointer-events:none}
+.grid{display:grid;gap:8px;margin-bottom:12px}
+.item{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;line-height:1.15;word-break:break-word}
+.item small{font-size:.76rem;opacity:.84;font-weight:600;margin-top:3px}
+.item.sel{outline:3px solid #f0a420;transform:translateY(-3px);background:#fff9e2!important}
+.item.mk{background:#dcf6e6!important;border-color:#238551}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.acts button{flex:1 1 116px;background:#2b2937;color:#fffdf7}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.leave-btn{padding:7px 12px;font-size:.86rem;border-radius:11px;background:#f1f5f9}
+.lan-box{margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0;text-align:center;font-size:.86rem;color:var(--sub)}
+.foot{margin-top:14px;font-size:.83rem;color:#5d5a6b;text-align:center}
+.foot a{color:#1e489e;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="brand"><a href="../mix-it.html">Mix It &middot; S.K. Studios, LLC</a></div>
+
+<div class="card" id="joinBox">
+ <h1 id="gTitle">Join TV or Party Room</h1>
+ <p class="sub" id="rInfo">Enter the 4-character Room Code shown on your TV or host screen</p>
+ <div class="err" id="errBox" hidden></div>
+ <input class="code-in" id="codeIn" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <input class="nick-in" id="nickIn" maxlength="16" placeholder="Your nickname" autocomplete="off">
+ <button class="pri" id="joinBtn" type="button">Join Table</button>
+ <div class="lan-box" id="lanBox" hidden>
+  <p style="margin:0 0 8px">Same Home Wi-Fi? Connect directly to your TV with zero internet latency:</p>
+  <a class="btn-link" id="lanBtn" href="#" style="width:100%;background:#eef4fc;color:#1b4b9c;border-color:#93b8f5">Connect Direct on Home Wi-Fi &rarr;</a>
+ </div>
+</div>
+
+<div class="card" id="playBox" hidden>
+ <div class="top-row">
+  <button class="leave-btn" id="leaveBtn" type="button">&larr; Leave</button>
+  <span class="sub" id="pSeat" style="margin:0"></span>
+ </div>
+ <h1 id="pGame" style="margin-bottom:10px">Mix It</h1>
+ <div class="banner" id="pBan">Connected to Room</div>
+ <div class="grid" id="pGrid"></div>
+ <div class="acts" id="pActs"></div>
+</div>
+
+<p class="foot">Zero ads &middot; Zero trackers &middot; <a href="../mix-it.html">18-Game Guide</a> &middot; <a href="../mix-it-privacy.html">Privacy Policy</a></p>
+
+<script>
+const API='https://rooms.skstudiosllc.com/api.php';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const urlCode=(params.get('c')||params.get('code')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+const rawLan=(params.get('l')||params.get('lan')||'').replace(/[^0-9.:]/g,'');
+const lanHref=rawLan?('http://'+(rawLan.includes(':')?rawLan:(rawLan+':8420'))+'/'):'';
+
+const codeIn=$('codeIn'),nickIn=$('nickIn'),errBox=$('errBox');
+codeIn.value=urlCode||(sessionStorage.getItem('mixit_code')||'');
+nickIn.value=localStorage.getItem('mixit_nick')||('Player '+(1+(Math.random()*9|0)));
+
+if(lanHref){
+ $('lanBox').hidden=false;
+ $('lanBtn').href=lanHref;
+}
+
+let curCode=codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+let tok=curCode?sessionStorage.getItem('mixit_cloud_tok_'+curCode)||'':'';
+let busy=false,lastSig='',relayReachable=null;
+
+function showErr(msg){errBox.textContent=msg;errBox.hidden=!msg;}
+
+async function fetchTimeout(url,opts={},ms=2200){
+ const ctl=new AbortController();
+ const t=setTimeout(()=>ctl.abort(),ms);
+ try{return await fetch(url,{...opts,signal:ctl.signal});}
+ finally{clearTimeout(t);}
+}
+
+async function checkRoomInfo(c,autoFallbackLan=false){
+ if(c.length!==4)return;
+ try{
+  const r=await fetchTimeout(API+'?do=info&code='+encodeURIComponent(c),{},2000);
+  const d=await r.json();
+  relayReachable=true;
+  if(d.ok){
+   $('gTitle').textContent=(d.title||'Mix It')+' · Room '+d.code;
+   $('rInfo').textContent=d.hostOnline?('Live Cloud + Wi-Fi Room ('+d.seats+'/'+d.maxPlayers+' seated)'):'Host screen is offline';
+   if(d.lanUrl&&!lanHref){$('lanBox').hidden=false;$('lanBtn').href=d.lanUrl;}
+   showErr('');
+  }
+ }catch{
+  relayReachable=false;
+  // If scanned from TV QR while Cloud Relay is offline or internet is down, auto-jump straight to TV LAN :8420!
+  if(autoFallbackLan&&lanHref){
+   location.replace(lanHref);
+  }
+ }
+}
+
+codeIn.addEventListener('input',()=>{
+ codeIn.value=codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+ if(codeIn.value.length===4)checkRoomInfo(codeIn.value,false);
+});
+if(curCode.length===4)checkRoomInfo(curCode,Boolean(urlCode&&lanHref));
+
+async function joinRoom(){
+ const code=codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+ if(code.length!==4){showErr('Please enter the 4-character Room Code');return;}
+ const name=(nickIn.value||'Player').trim();
+ localStorage.setItem('mixit_nick',name);
+ showErr('');
+ $('joinBtn').disabled=true;
+ try{
+  const prevTok=sessionStorage.getItem('mixit_cloud_tok_'+code)||'';
+  const res=await fetchTimeout(API+'?do=join',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({code,name,token:prevTok})
+  },3000);
+  const r=await res.json();
+  if(!r.ok){
+   if(lanHref){location.href=lanHref;return;}
+   showErr(r.error||'Room '+code+' not found');
+   $('joinBtn').disabled=false;return;
+  }
+  curCode=code;tok=r.token;
+  sessionStorage.setItem('mixit_code',code);
+  sessionStorage.setItem('mixit_cloud_tok_'+code,tok);
+  $('joinBox').hidden=true;$('playBox').hidden=false;
+  lastSig='';poll();
+ }catch{
+  if(lanHref){location.href=lanHref;return;}
+  showErr('Could not reach Cloud Room server — if on the same Home Wi-Fi, scan the TV QR code directly.');
+ }
+ $('joinBtn').disabled=false;
+}
+$('joinBtn').onclick=joinRoom;
+$('leaveBtn').onclick=()=>{
+ if(curCode)sessionStorage.removeItem('mixit_cloud_tok_'+curCode);
+ tok='';$('playBox').hidden=true;$('joinBox').hidden=false;
+};
+
+async function sendAct(kind,id){
+ if(!tok||!curCode)return;
+ await fetch(API+'?do=act',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({code:curCode,token:tok,kind,id})
+ }).catch(()=>{});
+ poll();
+}
+
+async function poll(){
+ if(!tok||!curCode||busy)return;
+ busy=true;
+ try{
+  const s=await fetch(API+'?do=state&code='+encodeURIComponent(curCode)+'&token='+encodeURIComponent(tok)).then(x=>x.json());
+  if(!s.ok){
+   sessionStorage.removeItem('mixit_cloud_tok_'+curCode);
+   tok='';$('playBox').hidden=true;$('joinBox').hidden=false;
+   showErr(s.error||'Room closed by host');
+   busy=false;return;
+  }
+  document.title=(s.isMyTurn?'Your turn! · ':'')+(s.gameTitle||'Mix It');
+  const sig=JSON.stringify(s);
+  if(sig!==lastSig){
+   lastSig=sig;
+   $('pGame').textContent=s.gameTitle||'Mix It';
+   $('pSeat').textContent=(s.playerName||'Player')+' · Room '+curCode;
+   const b=$('pBan');
+   b.textContent=s.statusBanner||(s.isMyTurn?'Your turn!':'Watch the host screen');
+   b.className='banner'+(s.isMyTurn?' turn':'');
+   const g=$('pGrid');g.innerHTML='';
+   const cols=s.layout==='grid'?(s.gridCols||4):(s.layout==='hand'?4:2);
+   g.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+   for(const it of(s.items||[])){
+    const bt=document.createElement('button');
+    bt.className='item'+(it.selected?' sel':'')+(it.marked?' mk':'');
+    bt.disabled=!!it.disabled;
+    if(it.colorHex){bt.style.background=it.colorHex;bt.style.color='#fff';}
+    bt.innerHTML='<span>'+it.label+'</span>'+(it.sublabel?'<small>'+it.sublabel+'</small>':'');
+    bt.onclick=()=>sendAct('item',it.id);
+    g.appendChild(bt);
+   }
+   const ac=$('pActs');ac.innerHTML='';
+   for(const a of(s.actions||[])){
+    const bt=document.createElement('button');
+    bt.disabled=!!a.disabled;
+    if(a.colorHex){bt.style.background=a.colorHex;bt.style.color='#fff';}
+    bt.textContent=a.label;
+    bt.onclick=()=>sendAct('act',a.id);
+    ac.appendChild(bt);
+   }
+  }
+ }catch{}
+ busy=false;
+}
+if(tok&&curCode.length===4){$('joinBox').hidden=true;$('playBox').hidden=false;poll();}
+setInterval(poll,300);
+</script>
+</body>
+</html>
