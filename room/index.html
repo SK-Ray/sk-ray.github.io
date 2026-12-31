@@ -191,14 +191,25 @@ async function poll(){
    b.textContent=s.statusBanner||(s.isMyTurn?'Your turn!':'Watch the host screen');
    b.className='banner'+(s.isMyTurn?' turn':'');
    const g=$('pGrid');g.innerHTML='';
-   const cols=s.layout==='grid'?(s.gridCols||4):(s.layout==='hand'?4:2);
+   const cols=s.layout==='grid'?(s.gridCols||4):(s.layout==='hand'?5:2);
+   const EMO={dog:'🐶',cat:'🐱',lion:'🦁',pig:'🐷',cow:'🐮',rabbit:'🐰',panda:'🐼',monkey:'🐵',fish:'🐟',dolphin:'🐬',octopus:'🐙',crab:'🦀',turtle:'🐢',duck:'🦆',owl:'🦉',butterfly:'🦋',strawberry:'🍓',banana:'🍌',grapes:'🍇',pizza:'🍕',cupcake:'🧁',donut:'🍩',cookie:'🍪',lollipop:'🍭',police:'🚓',redcar:'🚗',taxi:'🚕',ambulance:'🚑',tractor:'🚜',bike:'🚲',rocket:'🚀',sailboat:'⛵',ball:'⚽',basketball:'🏀',teddy:'🧸',balloon:'🎈',kite:'🪁',yoyo:'🪀',dice:'🎲',present:'🎁',star:'⭐',fox:'🦊',frog:'🐸',__card_back__:'🂠'};
+   const SUIT=['♠','♥','♦','♣'],RNK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
    g.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
    for(const it of(s.items||[])){
     const bt=document.createElement('button');
     bt.className='item'+(it.selected?' sel':'')+(it.marked?' mk':'');
     bt.disabled=!!it.disabled;
-    if(it.colorHex){bt.style.background=it.colorHex;bt.style.color='#fff';}
-    bt.innerHTML='<span>'+it.label+'</span>'+(it.sublabel?'<small>'+it.sublabel+'</small>':'');
+    if(it.colorHex&&!it.cardRank){bt.style.background=it.colorHex;bt.style.color='#fff';}
+    let art='';
+    if(it.cardRank>=1&&it.cardRank<=13){
+     const red=(it.cardSuit===1||it.cardSuit===2);
+     bt.style.background=it.selected?'#fff9e2':'#fffdf9';
+     bt.style.color=red?'#c92a35':'#1e2230';
+     art='<b style="font-size:1.45rem;line-height:1.05">'+RNK[it.cardRank]+SUIT[it.cardSuit&3]+'</b>';
+    }else if(it.icon&&EMO[it.icon]){
+     art='<span style="font-size:1.9rem;line-height:1.1;margin-bottom:2px">'+EMO[it.icon]+'</span>';
+    }
+    bt.innerHTML=art+'<span>'+it.label+'</span>'+(it.sublabel?'<small>'+it.sublabel+'</small>':'');
     bt.onclick=()=>sendAct('item',it.id);
     g.appendChild(bt);
    }
