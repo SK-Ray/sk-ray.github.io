@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#2b2937;--sub:#5d5a6b;--cream:#fffdf8;--bg:#d8e6ee;--gold:#ffd166;--ac:#2663b8;--green:#1f844c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-body{margin:0;min-height:100dvh;background:linear-gradient(180deg,#cfe0ea 0%,#e6eff4 100%);color:var(--ink);font:600 16px/1.35 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+body{margin:0;min-height:100dvh;overscroll-behavior:none;background:linear-gradient(180deg,#cfe0ea 0%,#e6eff4 100%);color:var(--ink);font:600 16px/1.35 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
 .brand{font-weight:800;font-size:1.08rem;color:#353148;margin:2px 0 12px}
 .brand a{color:inherit;text-decoration:none}
 .card{width:min(540px,100%);background:var(--cream);border-radius:24px;padding:20px 18px;box-shadow:0 12px 30px rgba(43,41,55,.15);border:2px solid #fff}
@@ -239,9 +239,6 @@ $('leaveBtn').onclick=()=>{
  tok='';$('playBox').hidden=true;$('joinBox').hidden=false;
  if(t&&c)fetch(API+'?do=act',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,token:t,kind:'act',id:-999}),keepalive:true}).catch(()=>{});
 };
-window.addEventListener('pagehide',()=>{
- if(tok&&curCode&&navigator.sendBeacon){navigator.sendBeacon(API+'?do=act',JSON.stringify({code:curCode,token:tok,kind:'act',id:-999}));}
-});
 
 async function sendAct(kind,id){
  if(!tok||!curCode)return;
